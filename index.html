@@ -2061,7 +2061,7 @@
           movies_subtitle: 'Official movie & series watch order — click any poster to check streaming in your country.',
           movies_streaming_link: 'STREAMING BY COUNTRY ↗',
           movies_where_to_watch: 'WHERE TO WATCH',
-          movies_check_country: 'CHECK STREAMING ↗',
+          movies_check_country: 'WATCH FULL FILM ↗',
           lore_eyebrow: '// TIMELINE ARCHIVE',
           lore_title: 'LORE EXPLAINED',
           lore_spoilers_badge: '⚠ SPOILERS • QUICK RECAP',
@@ -2357,7 +2357,7 @@
           movies_subtitle: 'Ordem oficial dos filmes e séries — clique em qualquer capa para ver em qual streaming está disponível no seu país.',
           movies_streaming_link: 'STREAMING POR PAÍS ↗',
           movies_where_to_watch: 'ONDE ASSISTIR',
-          movies_check_country: 'VER STREAMINGS ↗',
+          movies_check_country: 'ASSISTIR FILME COMPLETO ↗',
           lore_eyebrow: '// ARQUIVO DA LINHA DO TEMPO',
           lore_title: 'HISTÓRIA EXPLICADA',
           lore_spoilers_badge: '⚠ SPOILERS • RESUMO RÁPIDO',
@@ -2653,7 +2653,7 @@
           movies_subtitle: 'Orden oficial de películas y series — haz clic en cualquier portada para ver en qué plataforma está disponible en tu país.',
           movies_streaming_link: 'STREAMING POR PAÍS ↗',
           movies_where_to_watch: 'DÓNDE VER',
-          movies_check_country: 'VER STREAMINGS ↗',
+          movies_check_country: 'VER PELÍCULA COMPLETA ↗',
           lore_eyebrow: '// ARCHIVO DE LÍNEA TEMPORAL',
           lore_title: 'HISTORIA EXPLICADA',
           lore_spoilers_badge: '⚠ SPOILERS • RESUMEN RÁPIDO',
@@ -5324,9 +5324,8 @@
                     </div>
                   </div>
 
-                  <div class="font-mono-hud flex items-center justify-between rounded-md border border-white/15 bg-white/5 px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-sky-300 group-hover:border-sky-400/60 group-hover:bg-sky-500/15 group-hover:text-white transition">
+                  <div class="hud-btn-primary font-mono-hud flex items-center justify-center gap-1.5 rounded-md px-3 py-2 text-xs font-black uppercase tracking-wider">
                     <span>${escapeHtml(checkLabel)}</span>
-                    <span aria-hidden="true">→</span>
                   </div>
                 </div>
               </a>
@@ -5640,9 +5639,9 @@
 
           const skynetPovBlock = loreVideoUrl
             ? `
-              <a href="${escapeHtml(loreVideoUrl)}" target="_blank" rel="noopener noreferrer" class="group rounded-lg overflow-hidden border border-emerald-500/60 bg-black/55 hover:border-emerald-400 flex flex-col sm:flex-row transition">
-                <div class="relative w-full sm:w-56 md:w-64 aspect-video shrink-0 overflow-hidden bg-black">
-                  <img src="${escapeHtml(loreVideoThumb)}" alt="${escapeHtml(item.title)} — Echoes of Skynet Lore Explained" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+              <a href="${escapeHtml(loreVideoUrl)}" target="_blank" rel="noopener noreferrer" class="group rounded-lg overflow-hidden border border-emerald-500/60 bg-black/55 hover:border-emerald-400 flex flex-col sm:flex-row sm:items-center transition">
+                <div class="relative w-full sm:w-64 md:w-72 aspect-video shrink-0 overflow-hidden bg-black">
+                  <img src="${escapeHtml(loreVideoThumb)}" alt="${escapeHtml(item.title)} — Echoes of Skynet Lore Explained" loading="lazy" decoding="async" class="h-full w-full object-contain transition duration-300 group-hover:scale-105" />
                   <span class="font-mono-hud absolute top-2 right-2 rounded bg-black/85 border border-white/25 px-1.5 py-0.5 text-[10px] font-bold text-white shadow">${escapeHtml(loreVideoDuration)}</span>
                 </div>
                 <div class="flex-1 p-3.5 sm:p-4 flex flex-col justify-between gap-2.5 min-w-0">
@@ -5663,9 +5662,9 @@
               </a>
             `
             : `
-              <div class="group rounded-lg overflow-hidden border border-amber-400/45 bg-amber-500/8 flex flex-col sm:flex-row transition hover:border-amber-400/75">
-                <div class="relative w-full sm:w-56 md:w-64 aspect-video shrink-0 overflow-hidden bg-black">
-                  <img src="${escapeHtml(loreVideoThumb)}" alt="${escapeHtml(item.title)} — Echoes of Skynet Lore Explained" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+              <div class="group rounded-lg overflow-hidden border border-amber-400/45 bg-amber-500/8 flex flex-col sm:flex-row sm:items-center transition hover:border-amber-400/75">
+                <div class="relative w-full sm:w-64 md:w-72 aspect-video shrink-0 overflow-hidden bg-black">
+                  <img src="${escapeHtml(loreVideoThumb)}" alt="${escapeHtml(item.title)} — Echoes of Skynet Lore Explained" loading="lazy" decoding="async" class="h-full w-full object-contain transition duration-300 group-hover:scale-105" />
                   <span class="font-mono-hud absolute top-2 right-2 rounded bg-black/85 border border-white/25 px-1.5 py-0.5 text-[10px] font-bold text-white shadow">${escapeHtml(loreVideoDuration)}</span>
                 </div>
                 <div class="flex-1 p-3.5 sm:p-4 flex flex-col justify-between gap-2.5 min-w-0">
@@ -5741,39 +5740,17 @@
                   ${skynetPovBlock}
                 </div>
 
-                <div class="border-t border-white/10 pt-3.5 flex flex-wrap items-center justify-between gap-2.5 font-mono-hud text-xs">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <button id="btn-lore-listen" type="button" class="voice-btn hud-btn-steel rounded px-4 py-2 font-bold uppercase flex items-center gap-1.5 border-emerald-400/55 hover:border-emerald-400">
-                      <span data-voice-icon aria-hidden="true">🔊</span>
-                      <span data-voice-label class="text-emerald-300">${escapeHtml(I18nEngine.t('voice_listen'))}</span>
-                    </button>
-                    <a href="${escapeHtml(item.justWatch)}" target="_blank" rel="noopener noreferrer" class="hud-btn-primary rounded px-4 py-2 font-bold uppercase">
-                      ${escapeHtml(I18nEngine.t('lore_watch_film'))}
-                    </a>
-                  </div>
-
-                  <div class="flex items-center gap-2">
-                    <button id="btn-lore-prev" type="button" class="rounded border border-white/15 bg-black/50 px-3 py-2 text-slate-200 hover:border-[var(--t-red)] hover:text-white transition" title="${escapeHtml(prevItem.title)}">
-                      ← ${escapeHtml(prevItem.year)}
-                    </button>
-                    <button id="btn-lore-next" type="button" class="rounded border border-white/15 bg-black/50 px-3 py-2 text-slate-200 hover:border-[var(--t-red)] hover:text-white transition" title="${escapeHtml(nextItem.title)}">
-                      ${escapeHtml(nextItem.year)} →
-                    </button>
-                  </div>
+                <div class="border-t border-white/10 pt-3.5 flex items-center justify-between gap-2.5 font-mono-hud text-xs">
+                  <button id="btn-lore-prev" type="button" class="rounded border border-white/15 bg-black/50 px-3.5 py-2 text-slate-200 hover:border-[var(--t-red)] hover:text-white transition" title="${escapeHtml(prevItem.title)}">
+                    ← ${escapeHtml(prevItem.year)}
+                  </button>
+                  <button id="btn-lore-next" type="button" class="rounded border border-white/15 bg-black/50 px-3.5 py-2 text-slate-200 hover:border-[var(--t-red)] hover:text-white transition" title="${escapeHtml(nextItem.title)}">
+                    ${escapeHtml(nextItem.year)} →
+                  </button>
                 </div>
               </div>
             </div>
           `;
-
-          const listenBtn = $('btn-lore-listen');
-          if (listenBtn) {
-            listenBtn.addEventListener('click', () => {
-              const lang = ['en', 'pt', 'es'].includes(I18nEngine.lang) ? I18nEngine.lang : 'en';
-              const audioUrl = `./assets/audio/lore_${encodeURIComponent(item.id)}_${lang}.mp3`;
-              const speechScript = `${item.title}, ${item.year}. ${summaryText} ${mainThreatLabel}: ${threatText} ${timelineLabel}: ${timelineText}`;
-              VoiceReaderEngine.toggle(`lore_${item.id}_${lang}`, speechScript, I18nEngine.getSpeechLang(), listenBtn, audioUrl);
-            });
-          }
 
           const povBtn = $('btn-lore-pov-video');
           if (povBtn) {
