@@ -1067,7 +1067,7 @@
             <div class="flex flex-wrap items-center gap-2 font-mono-hud text-xs">
               <span class="inline-flex items-center gap-1.5 rounded-md border border-emerald-400/60 bg-emerald-500/20 px-2.5 py-1 font-bold uppercase text-emerald-100">
                 <span class="h-1.5 w-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
-                <span data-i18n="s1_schedule_premiere">EPISODE 1 PREMIERE: DEC 4</span>
+                <span data-i18n="s1_schedule_premiere">CHAPTER 1: UPRISING — RELEASED NOW</span>
               </span>
               <span class="inline-flex items-center gap-1.5 rounded-md border border-sky-400/50 bg-sky-500/15 px-2.5 py-1 font-bold uppercase text-sky-100">
                 <span>📅</span>
@@ -1874,7 +1874,7 @@
           univ_s2_desc: 'Following the multiverse climax of Chapter 10: Convergence, Season 2 will launch new original films expanding the Echoes of Skynet saga — exclusively on YouTube.',
           univ_s2_cta: 'SUBSCRIBE FOR ANNOUNCEMENTS ↗',
           s1_yt_cta: 'SUBSCRIBE FOR NEW EPISODES ↗',
-          s1_schedule_premiere: 'EPISODE 1 PREMIERE: DEC 4',
+          s1_schedule_premiere: 'CHAPTER 1: UPRISING — RELEASED NOW',
           s1_schedule_cadence: 'NEW RELEASE APPROX. EVERY 15 DAYS',
           s1_status_live: '● LIVE NOW',
           s1_status_ready: '✓ READY',
@@ -2034,6 +2034,7 @@
           vid_title: 'FEATURED VIDEOS',
           vid_coming_soon: 'COMING SOON',
           vid_official_trailer: '★ OFFICIAL TRAILER',
+          vid_released_ch1: 'RELEASED • CHAPTER 1',
           vid_notify_yt: 'NOTIFY ME ON YOUTUBE ↗',
           vid_watch_yt: 'WATCH ON YOUTUBE ↗',
           vid_desc_uprising: 'Years after Judgment Day, something deeper woke up beneath the ruins. Skynet didn\'t die — it evolved.',
@@ -2169,7 +2170,7 @@
           univ_s2_desc: 'Logo após o clímax multiversal do Capítulo 10 (Convergence), a Temporada 2 expande a saga com novos filmes originais, linhas temporais inéditas e batalhas ainda maiores — exclusivamente no YouTube.',
           univ_s2_cta: 'INSCREVER-SE PARA NOVIDADES ↗',
           s1_yt_cta: 'INSCREVER-SE PARA NOVOS EPISÓDIOS ↗',
-          s1_schedule_premiere: 'ESTREIA DO EPISÓDIO 1: 4 DE DEZEMBRO',
+          s1_schedule_premiere: 'CAPÍTULO 1: UPRISING — JÁ DISPONÍVEL',
           s1_schedule_cadence: 'NOVO LANÇAMENTO APROX. A CADA 15 DIAS',
           s1_status_live: '● NO AR',
           s1_status_ready: '✓ PRONTO',
@@ -2329,6 +2330,7 @@
           vid_title: 'VÍDEOS EM DESTAQUE',
           vid_coming_soon: 'EM BREVE',
           vid_official_trailer: '★ TRAILER OFICIAL',
+          vid_released_ch1: 'LANÇADO • CAPÍTULO 1',
           vid_notify_yt: 'ATIVAR LEMBRETE NO YOUTUBE ↗',
           vid_watch_yt: 'ASSISTIR NO YOUTUBE ↗',
           vid_desc_uprising: 'Anos após o Dia do Julgamento, algo mais profundo despertou sob as ruínas. A Skynet não morreu — ela evoluiu.',
@@ -2464,7 +2466,7 @@
           univ_s2_desc: 'Tras el clímax multiversal del Capítulo 10 (Convergence), la Temporada 2 expandirá la saga con nuevas películas originales, líneas temporales inéditas y batallas aún mayores — en exclusiva por YouTube.',
           univ_s2_cta: 'SUSCRIBIRSE PARA AVISOS ↗',
           s1_yt_cta: 'SUSCRIBIRSE PARA NUEVOS EPISODIOS ↗',
-          s1_schedule_premiere: 'ESTRENO EPISODIO 1: 4 DE DICIEMBRE',
+          s1_schedule_premiere: 'CAPÍTULO 1: UPRISING — YA DISPONIBLE',
           s1_schedule_cadence: 'NUEVO ESTRENO APROX. CADA 15 DÍAS',
           s1_status_live: '● DISPONIBLE',
           s1_status_ready: '✓ LISTO',
@@ -2624,6 +2626,7 @@
           vid_title: 'VIDEOS DESTACADOS',
           vid_coming_soon: 'MUY PRONTO',
           vid_official_trailer: '★ TRÁILER OFICIAL',
+          vid_released_ch1: 'ESTRENADO • CAPÍTULO 1',
           vid_notify_yt: 'NOTIFICARME EN YOUTUBE ↗',
           vid_watch_yt: 'VER EN YOUTUBE ↗',
           vid_desc_uprising: 'Años después del Día del Juicio, algo más profundo despertó bajo las ruinas. Skynet no murió — evolucionó.',
@@ -3587,14 +3590,14 @@
           {
             id: 'v_uprising_1',
             featured: true,
-            comingSoon: true,
+            comingSoon: false,
             title: 'ECHOES OF SKYNET: UPRISING — Chapter 1 (Why Skynet\'s Newest Machine Has Blue Eyes)',
-            category: 'Premieres Dec 4',
+            category: 'Released Now',
             duration: '58:11',
             views: 'FULL-LENGTH FILM',
-            date: 'DEC 4 • PREMIERE',
+            date: 'RELEASED • YOUTUBE',
             cover: 'uprisingCh1',
-            youtubeUrl: 'https://youtu.be/bqo43N1OLik',
+            youtubeUrl: 'https://www.youtube.com/watch?v=bqo43N1OLik',
             desc: 'Desert • Arena • Foundry — Years after Judgment Day, something deeper woke up beneath the ruins. Skynet didn\'t die — it evolved.'
           },
           {
@@ -4332,7 +4335,9 @@
                 <div class="absolute top-3 left-3 flex items-center gap-2">
                   ${isSoon
                     ? `<span class="font-mono-hud inline-flex items-center gap-1.5 rounded bg-amber-400 px-2.5 py-0.5 text-xs font-black text-black uppercase shadow-lg"><span class="rec-dot inline-block h-1.5 w-1.5 rounded-full bg-black"></span>${escapeHtml(I18nEngine.t('vid_coming_soon'))}</span>`
-                    : `<span class="font-mono-hud rounded bg-[var(--t-red)] px-2.5 py-0.5 text-xs font-bold text-white uppercase">${escapeHtml(I18nEngine.t('vid_official_trailer'))}</span>`
+                    : (v.id === 'v_uprising_1'
+                      ? `<span class="font-mono-hud inline-flex items-center gap-1.5 rounded bg-emerald-500 px-2.5 py-0.5 text-xs font-black text-black uppercase shadow-lg"><span class="rec-dot inline-block h-1.5 w-1.5 rounded-full bg-black"></span>${escapeHtml(I18nEngine.t('vid_released_ch1'))}</span>`
+                      : `<span class="font-mono-hud rounded bg-[var(--t-red)] px-2.5 py-0.5 text-xs font-bold text-white uppercase">${escapeHtml(I18nEngine.t('vid_official_trailer'))}</span>`)
                   }
                 </div>
 
@@ -6350,12 +6355,12 @@
         },
         {
           code: 'CHAPTER 1',
-          status: 'ready',
+          status: 'live',
           progress: 100,
           duration: '58:11',
-          releaseDate: { en: 'DEC 4 • PREMIERE', pt: '4 DEZ • ESTREIA', es: '4 DIC • ESTRENO' },
+          releaseDate: { en: 'RELEASED • WATCH NOW', pt: 'LANÇADO • ASSISTA AGORA', es: 'ESTRENADO • VER AHORA' },
           cover: 'uprisingCh1',
-          youtubeUrl: 'https://youtu.be/bqo43N1OLik',
+          youtubeUrl: 'https://www.youtube.com/watch?v=bqo43N1OLik',
           title: {
             en: 'ECHOES OF SKYNET: UPRISING',
             pt: 'ECHOES OF SKYNET: UPRISING',
@@ -6662,7 +6667,7 @@
                   <div class="flex flex-wrap items-center gap-1.5 font-mono-hud">
                     <span class="rounded px-2 py-0.5 text-[10px] font-black shadow ${codeBadgeClass}">${escapeHtml(ep.code)}</span>
                     <span class="rounded border px-2 py-0.5 text-[10px] font-black uppercase shadow ${badgeClass}">${escapeHtml(badgeText)}</span>
-                    ${relText ? `<span class="rounded border ${ep.code === 'CHAPTER 1' ? 'border-amber-400/70 bg-amber-500/20 text-amber-100' : (isLive ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-100' : 'border-white/20 bg-white/10 text-slate-200')} px-2 py-0.5 text-[10px] font-bold uppercase">${escapeHtml(relText)}</span>` : ''}
+                    ${relText ? `<span class="rounded border ${isLive ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-100' : 'border-white/20 bg-white/10 text-slate-200'} px-2 py-0.5 text-[10px] font-bold uppercase">${escapeHtml(relText)}</span>` : ''}
                   </div>
                   <h3 class="text-base sm:text-lg font-black text-white leading-snug group-hover:text-[var(--t-accent-light)] transition">
                     ${escapeHtml(titleText)}
