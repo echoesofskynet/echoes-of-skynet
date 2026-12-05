@@ -5481,6 +5481,7 @@
           title: 'The Terminator',
           year: '1984',
           duration: '12–20 MIN',
+          thumb: './assets/lore_thumbs/lore_vid_t1.webp',
           youtubeUrl: '',
           povDesc: {
             en: 'Skynet’s first desperate time-displacement strike in 1984 — told from the machine network’s point of view.',
@@ -5494,6 +5495,7 @@
           title: 'Terminator 2: Judgment Day',
           year: '1991',
           duration: '12–20 MIN',
+          thumb: './assets/lore_thumbs/lore_vid_t2.webp',
           youtubeUrl: '',
           povDesc: {
             en: 'Why Skynet deployed the prototype T-1000 — and how the Resistance’s reprogrammed T-800 broke its calculations.',
@@ -5507,6 +5509,7 @@
           title: 'Terminator 3: Rise of the Machines',
           year: '2003',
           duration: '12–20 MIN',
+          thumb: './assets/lore_thumbs/lore_vid_t3.webp',
           youtubeUrl: '',
           povDesc: {
             en: 'Judgment Day was inevitable: how Skynet evolved into a distributed digital virus and dispatched the anti-Terminator T-X.',
@@ -5520,6 +5523,7 @@
           title: 'Terminator Salvation',
           year: '2009',
           duration: '12–20 MIN',
+          thumb: './assets/lore_thumbs/lore_vid_t4.webp',
           youtubeUrl: '',
           povDesc: {
             en: 'Inside Skynet Central in 2018: the Marcus Wright hybrid experiment and the trap engineered for John Connor.',
@@ -5533,6 +5537,7 @@
           title: 'Terminator Genisys',
           year: '2015',
           duration: '12–20 MIN',
+          thumb: './assets/lore_thumbs/lore_vid_t5.webp',
           youtubeUrl: '',
           povDesc: {
             en: 'Skynet crosses timelines as T-5000, converts John Connor into the T-3000, and hides inside the global Genisys OS.',
@@ -5546,6 +5551,7 @@
           title: 'Terminator: Dark Fate',
           year: '2019',
           duration: '12–20 MIN',
+          thumb: './assets/lore_thumbs/lore_vid_t6.webp',
           youtubeUrl: '',
           povDesc: {
             en: 'After Skynet’s erasure, why machine intelligence always rises again — analyzing Legion and the Rev-9.',
@@ -5559,6 +5565,7 @@
           title: 'The Sarah Connor Chronicles',
           year: '2008–2009',
           duration: '12–20 MIN',
+          thumb: './assets/lore_thumbs/lore_vid_tscc.webp',
           youtubeUrl: '',
           povDesc: {
             en: 'The hidden chess match of "The Turk", T-888 infiltrators, and Catherine Weaver’s rogue liquid-metal faction.',
@@ -5572,6 +5579,7 @@
           title: 'Terminator Zero',
           year: '2024',
           duration: '12–20 MIN',
+          thumb: './assets/lore_thumbs/lore_vid_tzero.webp',
           youtubeUrl: '',
           povDesc: {
             en: 'Tokyo 1997 from Skynet’s strategic lens: why rival AI Kokoro posed an existential threat to machine supremacy.',
@@ -5622,36 +5630,59 @@
           const timelineLabel = I18nEngine.t('lore_timeline');
           const indexLabel = `${String(this.activeIndex + 1).padStart(2, '0')} / ${String(LORE_DOSSIERS.length).padStart(2, '0')}`;
 
+          const lang = ['en', 'pt', 'es'].includes(I18nEngine.lang) ? I18nEngine.lang : 'en';
           const videoMeta = LORE_EXPLAINED_VIDEOS.find((v) => v.id === item.id);
           const loreVideoUrl = videoMeta && videoMeta.youtubeUrl ? videoMeta.youtubeUrl.trim() : '';
+          const loreVideoThumb = (videoMeta && videoMeta.thumb) || imgSrc;
+          const loreVideoDuration = (videoMeta && videoMeta.duration) || '12–20 MIN';
+          const lorePovDesc = (videoMeta && videoMeta.povDesc && (videoMeta.povDesc[lang] || videoMeta.povDesc.en)) || I18nEngine.t('lore_pov_subtitle');
           const ytIconSvg = '<svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>';
 
           const skynetPovBlock = loreVideoUrl
             ? `
-              <div class="rounded-lg border border-[#ff0033]/55 bg-[#ff0033]/12 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="space-y-0.5 min-w-0">
-                  <p class="font-mono-hud text-[10px] font-black uppercase tracking-wider text-emerald-300">${escapeHtml(I18nEngine.t('lore_pov_eyebrow'))} • ${escapeHtml(I18nEngine.t('s1_status_live'))}</p>
-                  <p class="text-xs sm:text-sm font-bold text-white">${escapeHtml(I18nEngine.t('lore_pov_subtitle'))}</p>
+              <a href="${escapeHtml(loreVideoUrl)}" target="_blank" rel="noopener noreferrer" class="group rounded-lg overflow-hidden border border-emerald-500/60 bg-black/55 hover:border-emerald-400 flex flex-col sm:flex-row transition">
+                <div class="relative w-full sm:w-56 md:w-64 aspect-video shrink-0 overflow-hidden bg-black">
+                  <img src="${escapeHtml(loreVideoThumb)}" alt="${escapeHtml(item.title)} — Echoes of Skynet Lore Explained" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+                  <span class="font-mono-hud absolute top-2 right-2 rounded bg-black/85 border border-white/25 px-1.5 py-0.5 text-[10px] font-bold text-white shadow">${escapeHtml(loreVideoDuration)}</span>
                 </div>
-                <a href="${escapeHtml(loreVideoUrl)}" target="_blank" rel="noopener noreferrer" class="hud-btn-primary font-mono-hud shrink-0 inline-flex items-center justify-center gap-2 rounded px-4 py-2.5 text-xs font-black uppercase tracking-wider">
-                  ${ytIconSvg}
-                  <span>${escapeHtml(I18nEngine.t('lore_pov_watch_btn'))}</span>
-                </a>
-              </div>
+                <div class="flex-1 p-3.5 sm:p-4 flex flex-col justify-between gap-2.5 min-w-0">
+                  <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-1.5 font-mono-hud text-[10px] font-black uppercase tracking-wider">
+                      <span class="text-[var(--t-accent-light)]">${escapeHtml(I18nEngine.t('lore_pov_eyebrow'))}</span>
+                      <span class="rounded bg-emerald-500 px-1.5 py-0.5 text-black">${escapeHtml(I18nEngine.t('s1_status_live'))}</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-200 leading-snug">${escapeHtml(lorePovDesc)}</p>
+                  </div>
+                  <div>
+                    <span class="hud-btn-primary font-mono-hud inline-flex items-center gap-2 rounded px-3.5 py-2 text-xs font-black uppercase tracking-wider">
+                      ${ytIconSvg}
+                      <span>${escapeHtml(I18nEngine.t('lore_pov_watch_btn'))}</span>
+                    </span>
+                  </div>
+                </div>
+              </a>
             `
             : `
-              <div class="rounded-lg border border-amber-400/40 bg-amber-500/10 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="space-y-0.5 min-w-0">
-                  <div class="flex flex-wrap items-center gap-2 font-mono-hud text-[10px] font-black uppercase tracking-wider">
-                    <span class="text-[var(--t-accent-light)]">${escapeHtml(I18nEngine.t('lore_pov_eyebrow'))}</span>
-                    <span class="rounded border border-amber-400/60 bg-amber-500/20 px-1.5 py-0.5 text-amber-200">${escapeHtml(I18nEngine.t('univ_coming_soon'))}</span>
-                  </div>
-                  <p class="text-xs sm:text-sm font-semibold text-slate-200">${escapeHtml(I18nEngine.t('lore_pov_subtitle'))}</p>
+              <div class="group rounded-lg overflow-hidden border border-amber-400/45 bg-amber-500/8 flex flex-col sm:flex-row transition hover:border-amber-400/75">
+                <div class="relative w-full sm:w-56 md:w-64 aspect-video shrink-0 overflow-hidden bg-black">
+                  <img src="${escapeHtml(loreVideoThumb)}" alt="${escapeHtml(item.title)} — Echoes of Skynet Lore Explained" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+                  <span class="font-mono-hud absolute top-2 right-2 rounded bg-black/85 border border-white/25 px-1.5 py-0.5 text-[10px] font-bold text-white shadow">${escapeHtml(loreVideoDuration)}</span>
                 </div>
-                <button id="btn-lore-pov-video" type="button" class="hud-btn-steel font-mono-hud shrink-0 inline-flex items-center justify-center gap-2 rounded border-amber-400/55 bg-black/55 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-amber-100 hover:border-amber-400 hover:bg-amber-500/20">
-                  <span class="text-[#ff0033]">${ytIconSvg}</span>
-                  <span>${escapeHtml(I18nEngine.t('lore_pov_soon_btn'))}</span>
-                </button>
+                <div class="flex-1 p-3.5 sm:p-4 flex flex-col justify-between gap-2.5 min-w-0">
+                  <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-1.5 font-mono-hud text-[10px] font-black uppercase tracking-wider">
+                      <span class="text-[var(--t-accent-light)]">${escapeHtml(I18nEngine.t('lore_pov_eyebrow'))}</span>
+                      <span class="rounded border border-amber-400/60 bg-amber-500/20 px-1.5 py-0.5 text-amber-200">${escapeHtml(I18nEngine.t('univ_coming_soon'))}</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-200 leading-snug">${escapeHtml(lorePovDesc)}</p>
+                  </div>
+                  <div>
+                    <button id="btn-lore-pov-video" type="button" class="hud-btn-steel font-mono-hud inline-flex items-center gap-2 rounded border-amber-400/55 bg-black/55 px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-amber-100 hover:border-amber-400 hover:bg-amber-500/20">
+                      <span class="text-[#ff0033]">${ytIconSvg}</span>
+                      <span>${escapeHtml(I18nEngine.t('lore_pov_soon_btn'))}</span>
+                    </button>
+                  </div>
+                </div>
               </div>
             `;
 
