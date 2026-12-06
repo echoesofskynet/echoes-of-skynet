@@ -1476,50 +1476,13 @@
           </a>
         </div>
 
-        <!-- Lore Sub-Navigation Bar (Matches ECHOES UNIVERSE Sub-Bar 1:1) -->
-        <div id="lore-subtabs" role="tablist" aria-label="Lore Explained film filter" class="flex flex-wrap items-center gap-1.5 rounded-lg border border-white/15 bg-[#070a10]/90 p-1.5 font-mono-hud text-xs">
-          <button type="button" role="tab" aria-selected="true" data-lore-filter="all" class="universe-subtab is-active flex items-center gap-2 rounded px-3.5 py-2 font-black uppercase tracking-wider">
-            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-            <span data-i18n="lore_tab_all">ALL IN SEQUENCE</span>
-            <span id="lore-total-badge" class="rounded border border-white/20 bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-slate-200">8</span>
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-lore-filter="t1" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-bold uppercase tracking-wider">
-            <span>#01 T1</span>
-            <span data-lore-count="t1" class="rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-slate-300">1</span>
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-lore-filter="t2" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-bold uppercase tracking-wider">
-            <span>#02 T2</span>
-            <span data-lore-count="t2" class="rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-slate-300">1</span>
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-lore-filter="t3" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-bold uppercase tracking-wider">
-            <span>#03 T3</span>
-            <span data-lore-count="t3" class="rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-slate-300">1</span>
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-lore-filter="t4" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-bold uppercase tracking-wider">
-            <span>#04 SALVATION</span>
-            <span data-lore-count="t4" class="rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-slate-300">1</span>
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-lore-filter="t5" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-bold uppercase tracking-wider">
-            <span>#05 GENISYS</span>
-            <span data-lore-count="t5" class="rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-slate-300">1</span>
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-lore-filter="t6" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-bold uppercase tracking-wider">
-            <span>#06 DARK FATE</span>
-            <span data-lore-count="t6" class="rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-slate-300">1</span>
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-lore-filter="tscc" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-bold uppercase tracking-wider">
-            <span>TV • TSCC</span>
-            <span data-lore-count="tscc" class="rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-slate-300">1</span>
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-lore-filter="tzero" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-bold uppercase tracking-wider">
-            <span>ANIME • ZERO</span>
-            <span data-lore-count="tzero" class="rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-slate-300">1</span>
-          </button>
-        </div>
-
-        <!-- Compact Lore Sequence Status Bar (Matches Season 1 Status Bar) -->
+        <!-- Compact Lore Sequence Status Bar -->
         <div class="hud-frame rounded-lg p-4 sm:p-5 bg-[#080b11]/95 flex flex-wrap items-center justify-between gap-3 font-mono-hud text-xs">
           <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 rounded-md border border-emerald-400/50 bg-emerald-500/15 px-2.5 py-1 font-bold uppercase text-emerald-100">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+              <span data-i18n="lore_tab_all">ALL IN SEQUENCE</span>
+            </span>
             <span class="inline-flex items-center gap-1.5 rounded-md border border-amber-400/50 bg-amber-500/15 px-2.5 py-1 font-bold uppercase text-amber-100">
               <span>🎬</span>
               <span data-i18n="lore_spoilers_badge">⚠ SPOILERS • SKYNET POV SERIES</span>
@@ -1529,8 +1492,8 @@
           <span id="lore-live-count-badge" class="rounded border border-[rgba(var(--t-accent-rgb),0.5)] bg-[rgba(var(--t-accent-rgb),0.15)] px-2.5 py-1 text-[var(--t-accent-light)] font-black uppercase">0 LIVE • 8 COMING SOON</span>
         </div>
 
-        <!-- Sequential Lore Explained Episode Rows (Exact Same Visual Pattern as Season 1) -->
-        <div id="lore-videos-list" class="space-y-3"></div>
+        <!-- Sequential Official Film Poster + Echoes of Skynet Lore Videos List -->
+        <div id="lore-videos-list" class="space-y-4"></div>
       </section>
 
       <!-- SECTION 6: WHO I AM + TV-TO-PHONE QR CODES & SUPPORT -->
@@ -5488,32 +5451,32 @@
       const LORE_EXPLAINED_VIDEOS = {
         t1: [
           {
-            epCode: 'T1 • LORE #01',
+            epCode: 'MOVIE 1 • LORE #01',
             duration: '12–20 MIN',
             thumb: './assets/lore_thumbs/lore_vid_t1.webp',
             youtubeUrl: '',
             title: {
-              en: 'LORE EXPLAINED: The Terminator (1984) — Skynet’s First Strike',
-              pt: 'LORE EXPLAINED: The Terminator (1984) — O Primeiro Ataque da Skynet',
-              es: 'LORE EXPLAINED: The Terminator (1984) — El Primer Ataque de Skynet'
+              en: 'MOVIE 1 LORE — SKYNET POINT OF VIEW',
+              pt: 'FILME 1 LORE — PONTO DE VISTA DA SKYNET',
+              es: 'PELÍCULA 1 LORE — PUNTO DE VISTA DE SKYNET'
             },
             povDesc: {
-              en: 'Skynet’s first desperate time-displacement strike in 1984 — why it targeted Sarah Connor and how the bootstrap paradox began from Skynet’s point of view.',
-              pt: 'O primeiro ataque temporal desesperado da Skynet em 1984 — por que Sarah Connor era o alvo e como o paradoxo começou pelo ponto de vista da Skynet.',
-              es: 'El primer ataque temporal desesperado de Skynet en 1984 — por qué eligió a Sarah Connor y cómo empezó la paradoja desde el punto de vista de Skynet.'
+              en: 'Skynet’s first desperate time-displacement strike in 1984 — why it targeted Sarah Connor and how the bootstrap paradox began from Skynet’s side.',
+              pt: 'O primeiro ataque temporal desesperado da Skynet em 1984 — por que Sarah Connor era o alvo e como o paradoxo começou pelo lado da Skynet.',
+              es: 'El primer ataque temporal desesperado de Skynet en 1984 — por qué eligió a Sarah Connor y cómo empezó la paradoja desde el lado de Skynet.'
             }
           }
         ],
         t2: [
           {
-            epCode: 'T2 • LORE #01',
+            epCode: 'MOVIE 2 • LORE #01',
             duration: '12–20 MIN',
             thumb: './assets/lore_thumbs/lore_vid_t2.webp',
             youtubeUrl: '',
             title: {
-              en: 'LORE EXPLAINED: Terminator 2 (1991) — The T-1000 Gamble',
-              pt: 'LORE EXPLAINED: Terminator 2 (1991) — A Aposta do Protótipo T-1000',
-              es: 'LORE EXPLAINED: Terminator 2 (1991) — La Apuesta del Prototipo T-1000'
+              en: 'MOVIE 2 LORE — SKYNET POINT OF VIEW',
+              pt: 'FILME 2 LORE — PONTO DE VISTA DA SKYNET',
+              es: 'PELÍCULA 2 LORE — PUNTO DE VISTA DE SKYNET'
             },
             povDesc: {
               en: 'Why Skynet feared its own liquid-metal T-1000 prototype — and how the Resistance’s reprogrammed T-800 shattered its calculations.',
@@ -5524,14 +5487,14 @@
         ],
         t3: [
           {
-            epCode: 'T3 • LORE #01',
+            epCode: 'MOVIE 3 • LORE #01',
             duration: '12–20 MIN',
             thumb: './assets/lore_thumbs/lore_vid_t3.webp',
             youtubeUrl: '',
             title: {
-              en: 'LORE EXPLAINED: Terminator 3 (2003) — Inevitable Judgment Day',
-              pt: 'LORE EXPLAINED: Terminator 3 (2003) — O Dia do Julgamento Inevitável',
-              es: 'LORE EXPLAINED: Terminator 3 (2003) — El Día del Juicio Inevitable'
+              en: 'MOVIE 3 LORE — SKYNET POINT OF VIEW',
+              pt: 'FILME 3 LORE — PONTO DE VISTA DA SKYNET',
+              es: 'PELÍCULA 3 LORE — PUNTO DE VISTA DE SKYNET'
             },
             povDesc: {
               en: 'How Skynet evolved into a distributed digital virus with no single core and deployed the anti-Terminator T-X to lock in Judgment Day.',
@@ -5542,14 +5505,14 @@
         ],
         t4: [
           {
-            epCode: 'T4 • LORE #01',
+            epCode: 'MOVIE 4 • LORE #01',
             duration: '12–20 MIN',
             thumb: './assets/lore_thumbs/lore_vid_t4.webp',
             youtubeUrl: '',
             title: {
-              en: 'LORE EXPLAINED: Terminator Salvation (2009) — Inside Skynet Central',
-              pt: 'LORE EXPLAINED: Terminator Salvation (2009) — Por Dentro da Skynet Central',
-              es: 'LORE EXPLAINED: Terminator Salvation (2009) — Dentro de Skynet Central'
+              en: 'MOVIE 4 LORE — SKYNET POINT OF VIEW',
+              pt: 'FILME 4 LORE — PONTO DE VISTA DA SKYNET',
+              es: 'PELÍCULA 4 LORE — PUNTO DE VISTA DE SKYNET'
             },
             povDesc: {
               en: 'Inside Skynet Central in 2018: the Marcus Wright hybrid infiltration program, the early T-800 assembly line, and the trap built for John Connor.',
@@ -5560,14 +5523,14 @@
         ],
         t5: [
           {
-            epCode: 'T5 • LORE #01',
+            epCode: 'MOVIE 5 • LORE #01',
             duration: '12–20 MIN',
             thumb: './assets/lore_thumbs/lore_vid_t5.webp',
             youtubeUrl: '',
             title: {
-              en: 'LORE EXPLAINED: Terminator Genisys (2015) — The T-5000 Multiverse Plan',
-              pt: 'LORE EXPLAINED: Terminator Genisys (2015) — O Plano Multiverso do T-5000',
-              es: 'LORE EXPLAINED: Terminator Genisys (2015) — El Plan Multiverso del T-5000'
+              en: 'MOVIE 5 LORE — SKYNET POINT OF VIEW',
+              pt: 'FILME 5 LORE — PONTO DE VISTA DA SKYNET',
+              es: 'PELÍCULA 5 LORE — PUNTO DE VISTA DE SKYNET'
             },
             povDesc: {
               en: 'Skynet crosses timelines as T-5000, converts John Connor into the nanotech T-3000, and hides inside the global Genisys OS.',
@@ -5578,14 +5541,14 @@
         ],
         t6: [
           {
-            epCode: 'T6 • LORE #01',
+            epCode: 'MOVIE 6 • LORE #01',
             duration: '12–20 MIN',
             thumb: './assets/lore_thumbs/lore_vid_t6.webp',
             youtubeUrl: '',
             title: {
-              en: 'LORE EXPLAINED: Terminator: Dark Fate (2019) — From Skynet to Legion',
-              pt: 'LORE EXPLAINED: Terminator: Dark Fate (2019) — Da Skynet até a Legion',
-              es: 'LORE EXPLAINED: Terminator: Dark Fate (2019) — De Skynet a Legion'
+              en: 'MOVIE 6 LORE — SKYNET POINT OF VIEW',
+              pt: 'FILME 6 LORE — PONTO DE VISTA DA SKYNET',
+              es: 'PELÍCULA 6 LORE — PUNTO DE VISTA DE SKYNET'
             },
             povDesc: {
               en: 'Even after Skynet’s erasure, why rogue AI always emerges — analyzing Legion, the Rev-9, and Carl’s unexpected evolution.',
@@ -5596,14 +5559,14 @@
         ],
         tscc: [
           {
-            epCode: 'TV • LORE #01',
+            epCode: 'TV SERIES • LORE #01',
             duration: '12–20 MIN',
             thumb: './assets/lore_thumbs/lore_vid_tscc.webp',
             youtubeUrl: '',
             title: {
-              en: 'LORE EXPLAINED: The Sarah Connor Chronicles — The Secret AI War',
-              pt: 'LORE EXPLAINED: As Crônicas de Sarah Connor — A Guerra Secreta das IAs',
-              es: 'LORE EXPLAINED: Las Crónicas de Sarah Connor — La Guerra Secreta de IAs'
+              en: 'TV SERIES LORE — SKYNET POINT OF VIEW',
+              pt: 'SÉRIE DE TV LORE — PONTO DE VISTA DA SKYNET',
+              es: 'SERIE TV LORE — PUNTO DE VISTA DE SKYNET'
             },
             povDesc: {
               en: 'The hidden chess match of "The Turk", T-888 infiltrators, Cameron’s loyalty, and Catherine Weaver’s rogue liquid-metal faction.',
@@ -5619,9 +5582,9 @@
             thumb: './assets/lore_thumbs/lore_vid_tzero.webp',
             youtubeUrl: '',
             title: {
-              en: 'LORE EXPLAINED: Terminator Zero (2024) — Skynet vs Kokoro',
-              pt: 'LORE EXPLAINED: Terminator Zero (2024) — Skynet vs Kokoro em Tóquio 1997',
-              es: 'LORE EXPLAINED: Terminator Zero (2024) — Skynet vs Kokoro en Tokio 1997'
+              en: 'ANIME LORE — SKYNET POINT OF VIEW',
+              pt: 'ANIME LORE — PONTO DE VISTA DA SKYNET',
+              es: 'ANIME LORE — PUNTO DE VISTA DE SKYNET'
             },
             povDesc: {
               en: 'Tokyo 1997 from Skynet’s strategic lens: why rival AI Kokoro posed an existential threat to machine supremacy.',
@@ -5633,21 +5596,7 @@
       };
 
       const LoreExplainedEngine = {
-        activeFilter: 'all',
-
         init() {
-          document.querySelectorAll('#lore-subtabs [data-lore-filter]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              this.setFilter(btn.dataset.loreFilter, true);
-            });
-          });
-          this.render();
-        },
-
-        setFilter(filterId, announce = false) {
-          const validIds = ['all', ...LORE_DOSSIERS.map((d) => d.id)];
-          this.activeFilter = validIds.includes(filterId) ? filterId : 'all';
-          if (announce) SoundFX.click();
           this.render();
         },
 
@@ -5656,45 +5605,27 @@
           return Array.isArray(list) ? list : [];
         },
 
+        getFilmTag(film, lang) {
+          if (film.num === 'TV') return lang === 'pt' ? 'SÉRIE DE TV' : (lang === 'es' ? 'SERIE DE TV' : 'TV SERIES');
+          if (film.num === 'ANIME') return 'ANIME';
+          const n = parseInt(film.num, 10);
+          if (lang === 'pt') return `FILME ${n}`;
+          if (lang === 'es') return `PELÍCULA ${n}`;
+          return `MOVIE ${n}`;
+        },
+
         render() {
           const listEl = $('lore-videos-list');
           if (!listEl) return;
           const lang = ['en', 'pt', 'es'].includes(I18nEngine.lang) ? I18nEngine.lang : 'en';
 
-          const allEntries = LORE_DOSSIERS.flatMap((film) =>
-            this.getFilmVideos(film.id).map((vid) => ({ film, vid }))
-          );
-
-          const totalBadge = $('lore-total-badge');
-          if (totalBadge) totalBadge.textContent = String(allEntries.length);
-
-          document.querySelectorAll('#lore-subtabs [data-lore-filter]').forEach((btn) => {
-            const id = btn.dataset.loreFilter;
-            const on = id === this.activeFilter;
-            btn.classList.toggle('is-active', on);
-            btn.setAttribute('aria-selected', on ? 'true' : 'false');
-            const countEl = btn.querySelector('[data-lore-count]');
-            if (countEl) {
-              countEl.textContent = String(this.getFilmVideos(id).length);
-            }
-          });
-
-          const entries = this.activeFilter === 'all'
-            ? allEntries
-            : allEntries.filter(({ film }) => film.id === this.activeFilter);
-
-          const liveCount = entries.filter(({ vid }) => Boolean(vid.youtubeUrl && vid.youtubeUrl.trim())).length;
-          const soonCount = entries.length - liveCount;
+          const allVideos = LORE_DOSSIERS.flatMap((film) => this.getFilmVideos(film.id));
+          const liveCount = allVideos.filter((vid) => Boolean(vid.youtubeUrl && vid.youtubeUrl.trim())).length;
+          const soonCount = allVideos.length - liveCount;
 
           const summaryEl = $('lore-sequence-summary');
           if (summaryEl) {
-            if (this.activeFilter === 'all') {
-              summaryEl.textContent = `${entries.length} ${I18nEngine.t('lore_summary_seq')}`;
-            } else {
-              const filmObj = LORE_DOSSIERS.find((d) => d.id === this.activeFilter);
-              const filmLabel = filmObj ? `${filmObj.title} (${filmObj.year})` : '';
-              summaryEl.textContent = `${filmLabel} • ${entries.length} ${I18nEngine.t('lore_summary_seq')}`;
-            }
+            summaryEl.textContent = `${allVideos.length} ${I18nEngine.t('lore_summary_seq')}`;
           }
 
           const countBadge = $('lore-live-count-badge');
@@ -5704,71 +5635,99 @@
 
           const ytIconSvg = '<svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>';
 
-          const rowsHtml = entries.map(({ film, vid }, idx) => {
-            const seqNum = String(idx + 1).padStart(2, '0');
-            const thumb = vid.thumb || LORE_ARTWORK[film.id] || ARTWORK.hero;
-            const titleText = (vid.title && (vid.title[lang] || vid.title.en)) || `${film.title} (${film.year})`;
-            const descText = (vid.povDesc && (vid.povDesc[lang] || vid.povDesc.en)) || '';
-            const hasLink = Boolean(vid.youtubeUrl && vid.youtubeUrl.trim());
-            const statusClass = hasLink
-              ? 'bg-emerald-500 text-black border-emerald-400'
-              : 'bg-amber-500/20 text-amber-200 border-amber-400/60';
-            const statusText = hasLink
-              ? I18nEngine.t('s1_status_live')
-              : I18nEngine.t('univ_coming_soon');
-            const borderClass = hasLink
-              ? 'border-emerald-500/60 hover:border-emerald-400'
-              : 'border-white/15 hover:border-amber-400/60';
+          listEl.innerHTML = LORE_DOSSIERS.map((film) => {
+            const posterSrc = LORE_ARTWORK[film.id] || ARTWORK[film.cover] || ARTWORK.hero;
+            const posterBadge = film.num === 'TV' || film.num === 'ANIME' ? film.num : `#${film.num}`;
+            const filmTag = this.getFilmTag(film, lang);
+            const loc = I18nEngine.getLore(film.id) || {};
+            const branchText = loc.branch || film.branch;
+            const videos = this.getFilmVideos(film.id);
 
-            const inner = `
-              <div class="relative w-full sm:w-64 md:w-80 aspect-video shrink-0 overflow-hidden bg-black">
-                <img src="${escapeHtml(thumb)}" alt="${escapeHtml(titleText)}" loading="lazy" decoding="async" class="h-full w-full object-contain transition duration-300 group-hover:scale-105" />
-                <span class="font-mono-hud absolute top-2 left-2 rounded bg-[var(--t-red)] px-2 py-0.5 text-[10px] font-black text-white shadow">#${seqNum}</span>
-                <span class="font-mono-hud absolute top-2 right-2 rounded bg-black/85 border border-white/25 px-1.5 py-0.5 text-[10px] font-bold text-white shadow">${escapeHtml(vid.duration || '12–20 MIN')}</span>
-              </div>
+            const videosHtml = videos.map((vid) => {
+              const thumb = vid.thumb || posterSrc;
+              const titleText = (vid.title && (vid.title[lang] || vid.title.en)) || `${filmTag} LORE — SKYNET POINT OF VIEW`;
+              const descText = (vid.povDesc && (vid.povDesc[lang] || vid.povDesc.en)) || '';
+              const hasLink = Boolean(vid.youtubeUrl && vid.youtubeUrl.trim());
+              const statusClass = hasLink
+                ? 'bg-emerald-500 text-black border-emerald-400'
+                : 'bg-amber-500/20 text-amber-200 border-amber-400/60';
+              const statusText = hasLink
+                ? I18nEngine.t('s1_status_live')
+                : I18nEngine.t('univ_coming_soon');
+              const cardBorder = hasLink
+                ? 'border-emerald-500/60 hover:border-emerald-400'
+                : 'border-white/15 hover:border-amber-400/60';
 
-              <div class="flex-1 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 min-w-0">
-                <div class="space-y-2 min-w-0 flex-1">
-                  <div class="flex flex-wrap items-center gap-1.5 font-mono-hud">
-                    <span class="rounded bg-[var(--t-red)] px-2 py-0.5 text-[10px] font-black text-white shadow">${escapeHtml(vid.epCode)}</span>
-                    <span class="rounded border px-2 py-0.5 text-[10px] font-black uppercase shadow ${statusClass}">${escapeHtml(statusText)}</span>
-                    <span class="rounded border border-white/20 bg-white/10 px-2 py-0.5 text-[10px] font-bold uppercase text-slate-200">${escapeHtml(film.title)} (${escapeHtml(film.year)})</span>
-                    <span class="rounded border border-[rgba(var(--t-accent-rgb),0.45)] bg-[rgba(var(--t-accent-rgb),0.14)] px-2 py-0.5 text-[10px] font-bold uppercase text-[var(--t-accent-light)]">${escapeHtml(I18nEngine.t('univ_lore_pov_tag'))}</span>
+              const videoInner = `
+                <div class="relative w-full lg:w-64 xl:w-72 aspect-video shrink-0 overflow-hidden bg-black">
+                  <img src="${escapeHtml(thumb)}" alt="${escapeHtml(titleText)}" loading="lazy" decoding="async" class="h-full w-full object-contain transition duration-300 group-hover:scale-105" />
+                  <span class="font-mono-hud absolute top-2 right-2 rounded bg-black/85 border border-white/25 px-1.5 py-0.5 text-[10px] font-bold text-white shadow">${escapeHtml(vid.duration || '12–20 MIN')}</span>
+                </div>
+
+                <div class="flex-1 p-3.5 sm:p-4 flex flex-col justify-between gap-3 min-w-0">
+                  <div class="space-y-1.5 min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5 font-mono-hud">
+                      <span class="rounded border px-2 py-0.5 text-[10px] font-black uppercase shadow ${statusClass}">${escapeHtml(statusText)}</span>
+                      <span class="rounded border border-[rgba(var(--t-accent-rgb),0.45)] bg-[rgba(var(--t-accent-rgb),0.14)] px-2 py-0.5 text-[10px] font-bold uppercase text-[var(--t-accent-light)]">${escapeHtml(I18nEngine.t('univ_lore_pov_tag'))}</span>
+                    </div>
+                    <h4 class="text-base sm:text-lg font-black text-white leading-snug group-hover:text-[var(--t-accent-light)] transition">
+                      ${escapeHtml(titleText)}
+                    </h4>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escapeHtml(descText)}</p>
                   </div>
-                  <h3 class="text-base sm:text-lg font-black text-white leading-snug group-hover:text-[var(--t-accent-light)] transition">
-                    ${escapeHtml(titleText)}
-                  </h3>
-                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escapeHtml(descText)}</p>
-                </div>
 
-                <div class="shrink-0">
-                  ${hasLink
-                    ? `<span class="hud-btn-primary font-mono-hud inline-flex items-center gap-1.5 rounded px-4 py-2.5 text-xs font-bold uppercase tracking-wider">${ytIconSvg}<span>${escapeHtml(I18nEngine.t('univ_lore_watch_btn'))}</span></span>`
-                    : `<button type="button" data-lore-soon="${escapeHtml(vid.epCode)}" class="hud-btn-steel font-mono-hud inline-flex items-center gap-1.5 rounded border-amber-400/60 bg-amber-500/15 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-amber-100 hover:border-amber-400 hover:bg-amber-500/20"><span class="text-[#ff0033]">${ytIconSvg}</span><span>${escapeHtml(I18nEngine.t('univ_lore_soon_btn'))}</span></button>`
-                  }
+                  <div class="pt-0.5">
+                    ${hasLink
+                      ? `<span class="hud-btn-primary font-mono-hud inline-flex items-center gap-1.5 rounded px-4 py-2 text-xs font-bold uppercase tracking-wider">${ytIconSvg}<span>${escapeHtml(I18nEngine.t('univ_lore_watch_btn'))}</span></span>`
+                      : `<button type="button" data-lore-soon="${escapeHtml(vid.epCode)}" class="hud-btn-steel font-mono-hud inline-flex items-center gap-1.5 rounded border-amber-400/60 bg-amber-500/15 px-4 py-2 text-xs font-bold uppercase tracking-wider text-amber-100 hover:border-amber-400 hover:bg-amber-500/20"><span class="text-[#ff0033]">${ytIconSvg}</span><span>${escapeHtml(I18nEngine.t('univ_lore_soon_btn'))}</span></button>`
+                    }
+                  </div>
                 </div>
-              </div>
-            `;
-
-            if (hasLink) {
-              return `
-                <a href="${escapeHtml(vid.youtubeUrl.trim())}" target="_blank" rel="noopener noreferrer" class="season1-ep-row hud-frame group rounded-lg overflow-hidden flex flex-col sm:flex-row sm:items-center bg-[#080b11]/95 border ${borderClass} transition">
-                  ${inner}
-                </a>
               `;
-            }
+
+              if (hasLink) {
+                return `
+                  <a href="${escapeHtml(vid.youtubeUrl.trim())}" target="_blank" rel="noopener noreferrer" class="season1-ep-row group rounded-lg overflow-hidden flex flex-col lg:flex-row lg:items-center bg-black/55 border ${cardBorder} transition">
+                    ${videoInner}
+                  </a>
+                `;
+              }
+              return `
+                <div class="group rounded-lg overflow-hidden flex flex-col lg:flex-row lg:items-center bg-black/55 border ${cardBorder} transition">
+                  ${videoInner}
+                </div>
+              `;
+            }).join('');
+
             return `
-              <article class="hud-frame group rounded-lg overflow-hidden flex flex-col sm:flex-row sm:items-center bg-[#080b11]/95 border ${borderClass} transition">
-                ${inner}
+              <article class="hud-frame rounded-lg overflow-hidden bg-[#080b11]/95 border border-white/15 flex flex-col md:flex-row">
+                <!-- LEFT: Official Franchise Poster (Vertical 2:3) -->
+                <div class="bg-black/90 p-3.5 sm:p-4 flex items-center justify-center border-b md:border-b-0 md:border-r border-white/10 md:w-52 shrink-0">
+                  <div class="relative w-36 sm:w-40 md:w-full aspect-[2/3] overflow-hidden rounded-lg border border-white/15 bg-black shadow-2xl">
+                    <img src="${escapeHtml(posterSrc)}" alt="${escapeHtml(film.title)} (${escapeHtml(film.year)}) official poster" loading="lazy" decoding="async" class="h-full w-full object-cover object-top" />
+                    <span class="font-mono-hud absolute top-2 left-2 rounded bg-[var(--t-red)] px-2 py-0.5 text-[11px] font-black text-white shadow">${escapeHtml(posterBadge)}</span>
+                    <span class="font-mono-hud absolute top-2 right-2 rounded bg-black/85 border border-white/25 px-2 py-0.5 text-[11px] font-bold text-white shadow">${escapeHtml(film.year)}</span>
+                    <span class="font-mono-hud absolute bottom-2 left-2 rounded bg-black/85 border border-white/20 px-2 py-0.5 text-[10px] font-bold text-slate-100 shadow">${escapeHtml(film.runtime)}</span>
+                  </div>
+                </div>
+
+                <!-- RIGHT: Official Film Title + Our Echoes of Skynet Lore Video(s) & YouTube Link -->
+                <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center gap-3.5 min-w-0">
+                  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                      <span class="font-mono-hud rounded bg-[var(--t-red)] px-2 py-0.5 text-[11px] font-black uppercase text-white shadow">${escapeHtml(filmTag)}</span>
+                      <h3 class="text-lg sm:text-xl font-black text-white leading-tight">${escapeHtml(film.title)} <span class="text-slate-400 font-bold">(${escapeHtml(film.year)})</span></h3>
+                    </div>
+                    <span class="font-mono-hud text-[11px] font-bold uppercase tracking-wider text-[var(--t-accent-light)]">${escapeHtml(branchText)}</span>
+                  </div>
+
+                  <div class="space-y-3">
+                    ${videosHtml}
+                  </div>
+                </div>
               </article>
             `;
           }).join('');
-
-          const moreNoteHtml = this.activeFilter !== 'all'
-            ? `<div class="rounded-lg border border-dashed border-white/15 bg-black/35 px-4 py-3 text-center font-mono-hud text-xs text-slate-400">${escapeHtml(I18nEngine.t('lore_more_soon'))}</div>`
-            : '';
-
-          listEl.innerHTML = rowsHtml + moreNoteHtml;
 
           listEl.querySelectorAll('[data-lore-soon]').forEach((btn) => {
             btn.addEventListener('click', () => {
