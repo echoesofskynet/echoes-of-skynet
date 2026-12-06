@@ -336,6 +336,26 @@
       box-shadow: 0 0 14px rgba(var(--t-accent-rgb), 0.35), inset 0 -2px 0 var(--t-red);
       text-shadow: 0 0 8px rgba(var(--t-accent-rgb), 0.6);
     }
+    /* Featured main content highlight for ECHOES UNIVERSE tab */
+    .nav-section-link.nav-featured {
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(var(--t-accent-rgb), 0.24), rgba(var(--t-accent-rgb), 0.08));
+      border-color: rgba(var(--t-accent-rgb), 0.6);
+      box-shadow: 0 0 14px rgba(var(--t-accent-rgb), 0.24);
+      text-shadow: 0 0 10px rgba(var(--t-accent-rgb), 0.45);
+    }
+    .nav-section-link.nav-featured:hover {
+      background: linear-gradient(135deg, rgba(var(--t-accent-rgb), 0.36), rgba(var(--t-accent-rgb), 0.16));
+      border-color: rgba(var(--t-accent-rgb), 0.88);
+      box-shadow: 0 0 18px rgba(var(--t-accent-rgb), 0.42);
+    }
+    .nav-section-link.nav-featured.is-active {
+      background: linear-gradient(135deg, rgba(var(--t-accent-rgb), 0.42), rgba(var(--t-accent-rgb), 0.22)) !important;
+      border-color: var(--t-red) !important;
+      box-shadow: 0 0 20px rgba(var(--t-accent-rgb), 0.55), inset 0 -2px 0 var(--t-red);
+    }
 
     /* High-visibility 10-foot Smart TV / Keyboard D-Pad Focus Mode */
     body.tv-remote-mode :focus {
@@ -628,9 +648,12 @@
         </a>
 
         <!-- Desktop Navigation (6 Clear Individual Tabs for TV & Desktop) -->
-        <nav aria-label="Main navigation" class="hidden xl:flex items-center gap-0.5 font-mono-hud text-[11px] xl:text-xs whitespace-nowrap">
+        <nav aria-label="Main navigation" class="hidden xl:flex items-center gap-1 font-mono-hud text-[11px] xl:text-xs whitespace-nowrap">
           <a href="#home" data-nav-section="home" data-i18n="nav_home" aria-current="location" class="nav-section-link is-active px-2 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">HOME</a>
-          <a href="#skynet-universe" data-nav-section="skynet-universe" data-i18n="nav_season1" class="nav-section-link px-2 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">ECHOES UNIVERSE</a>
+          <a href="#skynet-universe" data-nav-section="skynet-universe" class="nav-section-link nav-featured inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border text-xs xl:text-sm font-black text-white transition whitespace-nowrap">
+            <span class="inline-block h-2 w-2 rounded-full bg-[var(--t-red)] animate-pulse shrink-0"></span>
+            <span data-i18n="nav_season1">ECHOES UNIVERSE</span>
+          </a>
           <a href="#quiz" data-nav-section="quiz" data-i18n="nav_quiz" class="nav-section-link px-2 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">QUIZ</a>
           <a href="#terminator-movies" data-nav-section="terminator-movies" data-i18n="nav_movies" class="nav-section-link px-2 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">MOVIES</a>
           <a href="#lore-explained" data-nav-section="lore-explained" data-i18n="nav_lore" class="nav-section-link px-2 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">LORE</a>
@@ -690,7 +713,10 @@
       <!-- Compact Tablet / Mobile Navigation Strip (6 Clear Sections) -->
       <nav id="mobile-nav-strip" aria-label="Mobile navigation" class="flex xl:hidden items-center gap-1.5 overflow-x-auto whitespace-nowrap border-t border-white/5 px-4 py-2 font-mono-hud text-xs">
         <a href="#home" data-nav-section="home" data-i18n="nav_home" aria-current="location" class="nav-section-link is-active px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">HOME</a>
-        <a href="#skynet-universe" data-nav-section="skynet-universe" data-i18n="nav_season1" class="nav-section-link px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">ECHOES UNIVERSE</a>
+        <a href="#skynet-universe" data-nav-section="skynet-universe" class="nav-section-link nav-featured inline-flex items-center gap-1.5 px-4 py-1.5 rounded-md border text-xs sm:text-sm font-black text-white transition">
+          <span class="inline-block h-2 w-2 rounded-full bg-[var(--t-red)] animate-pulse shrink-0"></span>
+          <span data-i18n="nav_season1">ECHOES UNIVERSE</span>
+        </a>
         <a href="#quiz" data-nav-section="quiz" data-i18n="nav_quiz" class="nav-section-link px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">QUIZ</a>
         <a href="#terminator-movies" data-nav-section="terminator-movies" data-i18n="nav_movies" class="nav-section-link px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">MOVIES</a>
         <a href="#lore-explained" data-nav-section="lore-explained" data-i18n="nav_lore" class="nav-section-link px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">LORE</a>
@@ -1429,113 +1455,82 @@
         <div id="terminator-movies-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"></div>
       </section>
 
-      <!-- SECTION 5: LORE EXPLAINED (OFFICIAL FILMS + OUR LORE EXPLAINED VIDEOS LIST) -->
+      <!-- SECTION 5: LORE EXPLAINED (UNIVERSE-STYLE SEQUENTIAL EPISODE LIST) -->
       <section id="lore-explained" data-tab-panel="lore-explained" class="hidden scroll-mt-20 space-y-5">
-        <div class="flex flex-wrap items-end justify-between gap-3">
-          <div class="space-y-1">
-            <p data-i18n="lore_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// OUR VIDEOS ABOUT THE OFFICIAL FILMS • SKYNET POV</p>
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <p data-i18n="lore_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// OUR VIDEOS ABOUT THE OFFICIAL FILMS • SKYNET POV</p>
+              <a href="https://www.youtube.com/@Echoes_of_Skynet" target="_blank" rel="noopener noreferrer" class="font-mono-hud inline-flex items-center gap-1.5 rounded border border-[#ff0033]/60 bg-[#ff0033]/15 px-2.5 py-0.5 text-[11px] font-black uppercase text-white hover:bg-[#ff0033] transition">
+                <svg class="h-3.5 w-3.5 text-[#ff0033]" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+                <span data-i18n="yt_exclusive_badge">EXCLUSIVE ON YOUTUBE ONLY</span>
+              </a>
+            </div>
             <h2 data-i18n="lore_title" class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">LORE EXPLAINED</h2>
-            <p data-i18n="lore_subtitle" class="text-sm text-slate-300 max-w-3xl">Pick any official Terminator film below to read its lore dossier and explore all Echoes of Skynet Lore Explained videos created about that movie.</p>
-          </div>
-          <span data-i18n="lore_spoilers_badge" class="font-mono-hud rounded border border-amber-400/40 bg-amber-500/15 px-2.5 py-1 text-xs font-bold text-amber-200 uppercase">
-            ⚠ SPOILERS • LORE ARCHIVE
-          </span>
-        </div>
-
-        <!-- 8-Title Interactive Visual Poster Selector (Matches Official Franchise Movies 1:1) -->
-        <div id="lore-film-tabs" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 font-mono-hud text-xs">
-          <button type="button" data-lore="t1" class="lore-tab-btn group relative overflow-hidden rounded-lg border-2 border-[var(--t-red)] bg-black text-left shadow-lg transition">
-            <div class="aspect-[2/3] w-full overflow-hidden bg-black">
-              <img src="./assets/posters/poster_t1.webp" alt="The Terminator (1984)" loading="lazy" decoding="async" class="h-full w-full object-cover object-top transition duration-300 group-hover:scale-105" />
-            </div>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent pointer-events-none"></div>
-            <span class="lore-tab-num absolute top-1.5 left-1.5 rounded bg-[var(--t-red)] px-1.5 py-0.5 text-[10px] font-black text-white shadow">#01</span>
-            <span data-lore-count="t1" class="absolute top-1.5 right-1.5 rounded bg-black/85 border border-white/20 px-1.5 py-0.5 text-[9px] font-bold text-slate-100 shadow">1 VID</span>
-            <span class="absolute bottom-1.5 left-2 right-2 truncate text-[10px] font-bold text-white">T1 • 1984</span>
-          </button>
-          <button type="button" data-lore="t2" class="lore-tab-btn group relative overflow-hidden rounded-lg border border-white/15 bg-black text-left opacity-80 hover:opacity-100 hover:border-white/40 transition">
-            <div class="aspect-[2/3] w-full overflow-hidden bg-black">
-              <img src="./assets/posters/poster_t2.webp" alt="Terminator 2: Judgment Day (1991)" loading="lazy" decoding="async" class="h-full w-full object-cover object-top transition duration-300 group-hover:scale-105" />
-            </div>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent pointer-events-none"></div>
-            <span class="lore-tab-num absolute top-1.5 left-1.5 rounded bg-black/80 border border-white/20 px-1.5 py-0.5 text-[10px] font-bold text-slate-200">#02</span>
-            <span data-lore-count="t2" class="absolute top-1.5 right-1.5 rounded bg-black/85 border border-white/20 px-1.5 py-0.5 text-[9px] font-bold text-slate-100 shadow">1 VID</span>
-            <span class="absolute bottom-1.5 left-2 right-2 truncate text-[10px] font-bold text-white">T2 • 1991</span>
-          </button>
-          <button type="button" data-lore="t3" class="lore-tab-btn group relative overflow-hidden rounded-lg border border-white/15 bg-black text-left opacity-80 hover:opacity-100 hover:border-white/40 transition">
-            <div class="aspect-[2/3] w-full overflow-hidden bg-black">
-              <img src="./assets/posters/poster_t3.webp" alt="Terminator 3: Rise of the Machines (2003)" loading="lazy" decoding="async" class="h-full w-full object-cover object-top transition duration-300 group-hover:scale-105" />
-            </div>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent pointer-events-none"></div>
-            <span class="lore-tab-num absolute top-1.5 left-1.5 rounded bg-black/80 border border-white/20 px-1.5 py-0.5 text-[10px] font-bold text-slate-200">#03</span>
-            <span data-lore-count="t3" class="absolute top-1.5 right-1.5 rounded bg-black/85 border border-white/20 px-1.5 py-0.5 text-[9px] font-bold text-slate-100 shadow">1 VID</span>
-            <span class="absolute bottom-1.5 left-2 right-2 truncate text-[10px] font-bold text-white">T3 • 2003</span>
-          </button>
-          <button type="button" data-lore="t4" class="lore-tab-btn group relative overflow-hidden rounded-lg border border-white/15 bg-black text-left opacity-80 hover:opacity-100 hover:border-white/40 transition">
-            <div class="aspect-[2/3] w-full overflow-hidden bg-black">
-              <img src="./assets/posters/poster_t4.webp" alt="Terminator Salvation (2009)" loading="lazy" decoding="async" class="h-full w-full object-cover object-top transition duration-300 group-hover:scale-105" />
-            </div>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent pointer-events-none"></div>
-            <span class="lore-tab-num absolute top-1.5 left-1.5 rounded bg-black/80 border border-white/20 px-1.5 py-0.5 text-[10px] font-bold text-slate-200">#04</span>
-            <span data-lore-count="t4" class="absolute top-1.5 right-1.5 rounded bg-black/85 border border-white/20 px-1.5 py-0.5 text-[9px] font-bold text-slate-100 shadow">1 VID</span>
-            <span class="absolute bottom-1.5 left-2 right-2 truncate text-[10px] font-bold text-white">SALVATION</span>
-          </button>
-          <button type="button" data-lore="t5" class="lore-tab-btn group relative overflow-hidden rounded-lg border border-white/15 bg-black text-left opacity-80 hover:opacity-100 hover:border-white/40 transition">
-            <div class="aspect-[2/3] w-full overflow-hidden bg-black">
-              <img src="./assets/posters/poster_t5.webp" alt="Terminator Genisys (2015)" loading="lazy" decoding="async" class="h-full w-full object-cover object-top transition duration-300 group-hover:scale-105" />
-            </div>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent pointer-events-none"></div>
-            <span class="lore-tab-num absolute top-1.5 left-1.5 rounded bg-black/80 border border-white/20 px-1.5 py-0.5 text-[10px] font-bold text-slate-200">#05</span>
-            <span data-lore-count="t5" class="absolute top-1.5 right-1.5 rounded bg-black/85 border border-white/20 px-1.5 py-0.5 text-[9px] font-bold text-slate-100 shadow">1 VID</span>
-            <span class="absolute bottom-1.5 left-2 right-2 truncate text-[10px] font-bold text-white">GENISYS</span>
-          </button>
-          <button type="button" data-lore="t6" class="lore-tab-btn group relative overflow-hidden rounded-lg border border-white/15 bg-black text-left opacity-80 hover:opacity-100 hover:border-white/40 transition">
-            <div class="aspect-[2/3] w-full overflow-hidden bg-black">
-              <img src="./assets/posters/poster_t6.webp" alt="Terminator: Dark Fate (2019)" loading="lazy" decoding="async" class="h-full w-full object-cover object-top transition duration-300 group-hover:scale-105" />
-            </div>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent pointer-events-none"></div>
-            <span class="lore-tab-num absolute top-1.5 left-1.5 rounded bg-black/80 border border-white/20 px-1.5 py-0.5 text-[10px] font-bold text-slate-200">#06</span>
-            <span data-lore-count="t6" class="absolute top-1.5 right-1.5 rounded bg-black/85 border border-white/20 px-1.5 py-0.5 text-[9px] font-bold text-slate-100 shadow">1 VID</span>
-            <span class="absolute bottom-1.5 left-2 right-2 truncate text-[10px] font-bold text-white">DARK FATE</span>
-          </button>
-          <button type="button" data-lore="tscc" class="lore-tab-btn group relative overflow-hidden rounded-lg border border-white/15 bg-black text-left opacity-80 hover:opacity-100 hover:border-white/40 transition">
-            <div class="aspect-[2/3] w-full overflow-hidden bg-black">
-              <img src="./assets/posters/poster_tscc.webp" alt="Terminator: The Sarah Connor Chronicles (2008–2009)" loading="lazy" decoding="async" class="h-full w-full object-cover object-top transition duration-300 group-hover:scale-105" />
-            </div>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent pointer-events-none"></div>
-            <span class="lore-tab-num absolute top-1.5 left-1.5 rounded bg-black/80 border border-white/20 px-1.5 py-0.5 text-[10px] font-bold text-slate-200">TV</span>
-            <span data-lore-count="tscc" class="absolute top-1.5 right-1.5 rounded bg-black/85 border border-white/20 px-1.5 py-0.5 text-[9px] font-bold text-slate-100 shadow">1 VID</span>
-            <span class="absolute bottom-1.5 left-2 right-2 truncate text-[10px] font-bold text-white">SARAH CONNOR</span>
-          </button>
-          <button type="button" data-lore="tzero" class="lore-tab-btn group relative overflow-hidden rounded-lg border border-white/15 bg-black text-left opacity-80 hover:opacity-100 hover:border-white/40 transition">
-            <div class="aspect-[2/3] w-full overflow-hidden bg-black">
-              <img src="./assets/posters/poster_tzero.webp" alt="Terminator Zero (2024)" loading="lazy" decoding="async" class="h-full w-full object-cover object-top transition duration-300 group-hover:scale-105" />
-            </div>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent pointer-events-none"></div>
-            <span class="lore-tab-num absolute top-1.5 left-1.5 rounded bg-black/80 border border-white/20 px-1.5 py-0.5 text-[10px] font-bold text-slate-200">ANIME</span>
-            <span data-lore-count="tzero" class="absolute top-1.5 right-1.5 rounded bg-black/85 border border-white/20 px-1.5 py-0.5 text-[9px] font-bold text-slate-100 shadow">1 VID</span>
-            <span class="absolute bottom-1.5 left-2 right-2 truncate text-[10px] font-bold text-white">ZERO • 2024</span>
-          </button>
-        </div>
-
-        <!-- Dynamic Active Film Lore Dossier -->
-        <div id="lore-dossier-card" class="hud-frame rounded-lg overflow-hidden bg-[#080b11]/95"></div>
-
-        <!-- Scalable Echoes of Skynet Lore Videos List (Season 1 Row Pattern — Supports Multiple Videos Per Film!) -->
-        <div id="lore-videos-hub" class="space-y-3">
-          <div class="hud-frame rounded-lg p-4 sm:p-5 bg-[#080b11]/95 flex flex-wrap items-center justify-between gap-3">
-            <div class="space-y-1 min-w-0">
-              <p data-i18n="lore_videos_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.16em] text-[var(--t-red)]">// ECHOES OF SKYNET • VIDEO EPISODES FOR THIS FILM</p>
-              <h3 id="lore-videos-heading" class="text-base sm:text-xl font-black uppercase tracking-tight text-white">LORE EXPLAINED VIDEOS — THE TERMINATOR (1984)</h3>
-            </div>
-            <div class="flex items-center gap-1.5 rounded-lg border border-white/15 bg-black/60 p-1 font-mono-hud text-xs shrink-0" role="group" aria-label="Filter lore videos">
-              <button id="btn-lore-scope-film" type="button" class="universe-subtab is-active rounded px-3 py-1.5 font-black uppercase tracking-wider">THIS FILM (1)</button>
-              <button id="btn-lore-scope-all" type="button" class="universe-subtab rounded px-3 py-1.5 font-black uppercase tracking-wider">ALL 8 FILMS (8)</button>
-            </div>
+            <p data-i18n="lore_subtitle" class="text-sm text-slate-300 max-w-3xl">Every official Terminator film &amp; series explained in sequence from Skynet’s point of view — easy to identify and watch on YouTube.</p>
           </div>
 
-          <div id="lore-videos-list" class="space-y-3"></div>
+          <a href="https://www.youtube.com/@Echoes_of_Skynet" target="_blank" rel="noopener noreferrer" class="hud-btn-primary font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs font-bold uppercase tracking-wider">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+            <span data-i18n="s1_yt_cta">SUBSCRIBE FOR NEW EPISODES ↗</span>
+          </a>
         </div>
+
+        <!-- Lore Sub-Navigation Bar (Matches ECHOES UNIVERSE Sub-Bar 1:1) -->
+        <div id="lore-subtabs" role="tablist" aria-label="Lore Explained film filter" class="flex flex-wrap items-center gap-1.5 rounded-lg border border-white/15 bg-[#070a10]/90 p-1.5 font-mono-hud text-xs">
+          <button type="button" role="tab" aria-selected="true" data-lore-filter="all" class="universe-subtab is-active flex items-center gap-2 rounded px-3.5 py-2 font-black uppercase tracking-wider">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+            <span data-i18n="lore_tab_all">ALL IN SEQUENCE</span>
+            <span id="lore-total-badge" class="rounded border border-white/20 bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-slate-200">8</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-lore-filter="t1" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-bold uppercase tracking-wider">
+            <span>#01 T1</span>
+            <span data-lore-count="t1" class="rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-slate-300">1</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-lore-filter="t2" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-bold uppercase tracking-wider">
+            <span>#02 T2</span>
+            <span data-lore-count="t2" class="rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-slate-300">1</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-lore-filter="t3" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-bold uppercase tracking-wider">
+            <span>#03 T3</span>
+            <span data-lore-count="t3" class="rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-slate-300">1</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-lore-filter="t4" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-bold uppercase tracking-wider">
+            <span>#04 SALVATION</span>
+            <span data-lore-count="t4" class="rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-slate-300">1</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-lore-filter="t5" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-bold uppercase tracking-wider">
+            <span>#05 GENISYS</span>
+            <span data-lore-count="t5" class="rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-slate-300">1</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-lore-filter="t6" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-bold uppercase tracking-wider">
+            <span>#06 DARK FATE</span>
+            <span data-lore-count="t6" class="rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-slate-300">1</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-lore-filter="tscc" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-bold uppercase tracking-wider">
+            <span>TV • TSCC</span>
+            <span data-lore-count="tscc" class="rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-slate-300">1</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-lore-filter="tzero" class="universe-subtab flex items-center gap-1.5 rounded px-3 py-2 font-bold uppercase tracking-wider">
+            <span>ANIME • ZERO</span>
+            <span data-lore-count="tzero" class="rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-slate-300">1</span>
+          </button>
+        </div>
+
+        <!-- Compact Lore Sequence Status Bar (Matches Season 1 Status Bar) -->
+        <div class="hud-frame rounded-lg p-4 sm:p-5 bg-[#080b11]/95 flex flex-wrap items-center justify-between gap-3 font-mono-hud text-xs">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 rounded-md border border-amber-400/50 bg-amber-500/15 px-2.5 py-1 font-bold uppercase text-amber-100">
+              <span>🎬</span>
+              <span data-i18n="lore_spoilers_badge">⚠ SPOILERS • SKYNET POV SERIES</span>
+            </span>
+            <span id="lore-sequence-summary" class="text-slate-200 font-bold uppercase">8 EPISODES IN SEQUENCE • 12–20 MIN EACH</span>
+          </div>
+          <span id="lore-live-count-badge" class="rounded border border-[rgba(var(--t-accent-rgb),0.5)] bg-[rgba(var(--t-accent-rgb),0.15)] px-2.5 py-1 text-[var(--t-accent-light)] font-black uppercase">0 LIVE • 8 COMING SOON</span>
+        </div>
+
+        <!-- Sequential Lore Explained Episode Rows (Exact Same Visual Pattern as Season 1) -->
+        <div id="lore-videos-list" class="space-y-3"></div>
       </section>
 
       <!-- SECTION 6: WHO I AM + TV-TO-PHONE QR CODES & SUPPORT -->
@@ -2038,8 +2033,12 @@
           movies_check_country: 'WATCH FULL FILM ↗',
           lore_eyebrow: '// OUR VIDEOS ABOUT THE OFFICIAL FILMS • SKYNET POV',
           lore_title: 'LORE EXPLAINED',
-          lore_subtitle: 'Pick any official Terminator film below to read its lore dossier and explore all Echoes of Skynet Lore Explained videos created about that movie.',
-          lore_spoilers_badge: '⚠ SPOILERS • LORE ARCHIVE',
+          lore_subtitle: 'Every official Terminator film & series explained in sequence from Skynet’s point of view — easy to identify and watch on YouTube.',
+          lore_spoilers_badge: '⚠ SPOILERS • SKYNET POV SERIES',
+          lore_tab_all: 'ALL IN SEQUENCE',
+          lore_summary_seq: 'EPISODES IN SEQUENCE • 12–20 MIN EACH',
+          lore_summary_live: 'LIVE',
+          lore_summary_soon: 'COMING SOON',
           lore_main_threat: 'MAIN THREAT',
           lore_timeline: 'TIMELINE',
           lore_watch_film: 'WATCH FULL FILM ↗',
@@ -2344,8 +2343,12 @@
           movies_check_country: 'ASSISTIR FILME COMPLETO ↗',
           lore_eyebrow: '// NOSSOS VÍDEOS DE LORE SOBRE OS FILMES OFICIAIS • SKYNET POV',
           lore_title: 'LORE EXPLAINED',
-          lore_subtitle: 'Escolha qualquer filme oficial abaixo para ver o dossiê da história e a lista de todos os vídeos de Lore do Echoes of Skynet criados sobre aquele filme.',
-          lore_spoilers_badge: '⚠ SPOILERS • ARQUIVO DE LORE',
+          lore_subtitle: 'Todos os filmes e séries oficiais explicados em sequência pelo ponto de vista da Skynet — fácil de identificar e assistir no YouTube.',
+          lore_spoilers_badge: '⚠ SPOILERS • SÉRIE SKYNET POV',
+          lore_tab_all: 'TODOS EM SEQUÊNCIA',
+          lore_summary_seq: 'EPISÓDIOS EM SEQUÊNCIA • 12–20 MIN CADA',
+          lore_summary_live: 'NO AR',
+          lore_summary_soon: 'EM BREVE',
           lore_main_threat: 'AMEAÇA PRINCIPAL',
           lore_timeline: 'LINHA DO TEMPO',
           lore_watch_film: 'ONDE ASSISTIR ↗',
@@ -2650,8 +2653,12 @@
           movies_check_country: 'VER PELÍCULA COMPLETA ↗',
           lore_eyebrow: '// NUESTROS VIDEOS DE LORE SOBRE LAS PELÍCULAS OFICIALES • SKYNET POV',
           lore_title: 'LORE EXPLAINED',
-          lore_subtitle: 'Elige cualquier película oficial abajo para leer su archivo de historia y explorar todos los videos de Lore de Echoes of Skynet creados sobre esa película.',
-          lore_spoilers_badge: '⚠ SPOILERS • ARCHIVO DE LORE',
+          lore_subtitle: 'Todas las películas y series oficiales explicadas en secuencia desde el punto de vista de Skynet — fácil de identificar y ver en YouTube.',
+          lore_spoilers_badge: '⚠ SPOILERS • SERIE SKYNET POV',
+          lore_tab_all: 'TODOS EN SECUENCIA',
+          lore_summary_seq: 'EPISODIOS EN SECUENCIA • 12–20 MIN CADA UNO',
+          lore_summary_live: 'AL AIRE',
+          lore_summary_soon: 'PRÓXIMAMENTE',
           lore_main_threat: 'AMENAZA PRINCIPAL',
           lore_timeline: 'LÍNEA TEMPORAL',
           lore_watch_film: 'DÓNDE VER ↗',
@@ -5626,50 +5633,21 @@
       };
 
       const LoreExplainedEngine = {
-        activeIndex: 0,
-        scope: 'film',
+        activeFilter: 'all',
 
         init() {
-          document.querySelectorAll('.lore-tab-btn').forEach((btn) => {
+          document.querySelectorAll('#lore-subtabs [data-lore-filter]').forEach((btn) => {
             btn.addEventListener('click', () => {
-              VoiceReaderEngine.stop();
-              SoundFX.click();
-              const id = btn.dataset.lore;
-              const idx = LORE_DOSSIERS.findIndex((d) => d.id === id);
-              if (idx >= 0) {
-                this.activeIndex = idx;
-                this.scope = 'film';
-                this.render();
-              }
+              this.setFilter(btn.dataset.loreFilter, true);
             });
           });
-
-          const btnFilm = $('btn-lore-scope-film');
-          const btnAll = $('btn-lore-scope-all');
-          if (btnFilm) {
-            btnFilm.addEventListener('click', () => {
-              SoundFX.click();
-              this.scope = 'film';
-              this.renderVideosList();
-            });
-          }
-          if (btnAll) {
-            btnAll.addEventListener('click', () => {
-              SoundFX.click();
-              this.scope = 'all';
-              this.renderVideosList();
-            });
-          }
-
           this.render();
         },
 
-        goTo(index) {
-          VoiceReaderEngine.stop();
-          SoundFX.click();
-          const total = LORE_DOSSIERS.length;
-          this.activeIndex = (index + total) % total;
-          this.scope = 'film';
+        setFilter(filterId, announce = false) {
+          const validIds = ['all', ...LORE_DOSSIERS.map((d) => d.id)];
+          this.activeFilter = validIds.includes(filterId) ? filterId : 'all';
+          if (announce) SoundFX.click();
           this.render();
         },
 
@@ -5679,133 +5657,55 @@
         },
 
         render() {
-          const item = LORE_DOSSIERS[this.activeIndex] || LORE_DOSSIERS[0];
-          const prevItem = LORE_DOSSIERS[(this.activeIndex - 1 + LORE_DOSSIERS.length) % LORE_DOSSIERS.length];
-          const nextItem = LORE_DOSSIERS[(this.activeIndex + 1) % LORE_DOSSIERS.length];
-          const imgSrc = LORE_ARTWORK[item.id] || ARTWORK[item.cover] || ARTWORK.hero;
-          const loc = I18nEngine.getLore(item.id) || {};
-          const branchText = loc.branch || item.branch;
-          const summaryText = loc.summary || item.summary[0];
-          const threatText = loc.keyThreat || item.keyThreat;
-          const timelineText = loc.timelineImpact || item.timelineImpact;
-          const mainThreatLabel = I18nEngine.t('lore_main_threat');
-          const timelineLabel = I18nEngine.t('lore_timeline');
-          const indexLabel = `${String(this.activeIndex + 1).padStart(2, '0')} / ${String(LORE_DOSSIERS.length).padStart(2, '0')}`;
-          const vidSing = I18nEngine.t('lore_vid_singular');
-          const vidPlur = I18nEngine.t('lore_vid_plural');
-
-          document.querySelectorAll('.lore-tab-btn').forEach((b) => {
-            const on = b.dataset.lore === item.id;
-            b.className = on
-              ? 'lore-tab-btn group relative overflow-hidden rounded-lg border-2 border-[var(--t-red)] bg-black text-left shadow-lg ring-2 ring-[rgba(var(--t-accent-rgb),0.35)] transition'
-              : 'lore-tab-btn group relative overflow-hidden rounded-lg border border-white/15 bg-black text-left opacity-75 hover:opacity-100 hover:border-white/40 transition';
-            const badge = b.querySelector('.lore-tab-num');
-            if (badge) {
-              badge.className = on
-                ? 'lore-tab-num absolute top-1.5 left-1.5 rounded bg-[var(--t-red)] px-1.5 py-0.5 text-[10px] font-black text-white shadow'
-                : 'lore-tab-num absolute top-1.5 left-1.5 rounded bg-black/80 border border-white/20 px-1.5 py-0.5 text-[10px] font-bold text-slate-200';
-            }
-            const countEl = b.querySelector('[data-lore-count]');
-            if (countEl) {
-              const cnt = this.getFilmVideos(b.dataset.lore).length;
-              countEl.textContent = `${cnt} ${cnt === 1 ? vidSing : vidPlur}`;
-            }
-          });
-
-          const container = $('lore-dossier-card');
-          if (!container) return;
-
-          container.innerHTML = `
-            <div class="grid grid-cols-1 lg:grid-cols-12">
-              <!-- Official Vertical Movie / Series Poster -->
-              <div class="lg:col-span-4 bg-black p-4 flex items-center justify-center border-b lg:border-b-0 lg:border-r border-white/10">
-                <div class="relative w-full max-w-[230px] aspect-[2/3] overflow-hidden rounded-lg border border-white/15 bg-black shadow-2xl">
-                  <img src="${imgSrc}" alt="${escapeHtml(item.title)} (${escapeHtml(item.year)}) official poster" loading="lazy" decoding="async" class="h-full w-full object-cover object-top" />
-                  <span class="font-mono-hud absolute top-2 left-2 rounded bg-[var(--t-red)] px-2 py-0.5 text-[11px] font-black text-white shadow">#${escapeHtml(item.num)}</span>
-                  <span class="font-mono-hud absolute top-2 right-2 rounded bg-black/85 border border-white/20 px-2 py-0.5 text-[11px] font-bold text-slate-100">${escapeHtml(indexLabel)}</span>
-                </div>
-              </div>
-
-              <!-- Official Film Lore Recap -->
-              <div class="lg:col-span-8 p-5 sm:p-6 flex flex-col justify-between gap-4">
-                <div class="space-y-4">
-                  <div class="space-y-1">
-                    <div class="flex flex-wrap items-center gap-2 font-mono-hud text-[11px]">
-                      <span class="uppercase tracking-wider font-bold text-[var(--t-accent-light)]">${escapeHtml(branchText)}</span>
-                      <span class="rounded bg-white/10 border border-white/15 px-2 py-0.5 text-slate-200">${escapeHtml(item.year)} • ${escapeHtml(item.runtime)}</span>
-                    </div>
-                    <h3 class="text-2xl sm:text-3xl font-black text-white leading-tight">${escapeHtml(item.title)}</h3>
-                  </div>
-
-                  <p class="text-sm sm:text-base text-slate-100 leading-relaxed">${escapeHtml(summaryText)}</p>
-
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <div class="rounded-md border border-white/10 bg-black/45 p-3 space-y-1">
-                      <div class="font-mono-hud text-[10px] font-bold text-[var(--t-accent-light)] uppercase">${escapeHtml(mainThreatLabel)}</div>
-                      <p class="text-xs text-slate-300 leading-snug">${escapeHtml(threatText)}</p>
-                    </div>
-                    <div class="rounded-md border border-white/10 bg-black/45 p-3 space-y-1">
-                      <div class="font-mono-hud text-[10px] font-bold text-[var(--t-accent-light)] uppercase">${escapeHtml(timelineLabel)}</div>
-                      <p class="text-xs text-slate-300 leading-snug">${escapeHtml(timelineText)}</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="border-t border-white/10 pt-3.5 flex items-center justify-between gap-2.5 font-mono-hud text-xs">
-                  <button id="btn-lore-prev" type="button" class="rounded border border-white/15 bg-black/50 px-3.5 py-2 text-slate-200 hover:border-[var(--t-red)] hover:text-white transition" title="${escapeHtml(prevItem.title)}">
-                    ← ${escapeHtml(prevItem.year)}
-                  </button>
-                  <button id="btn-lore-next" type="button" class="rounded border border-white/15 bg-black/50 px-3.5 py-2 text-slate-200 hover:border-[var(--t-red)] hover:text-white transition" title="${escapeHtml(nextItem.title)}">
-                    ${escapeHtml(nextItem.year)} →
-                  </button>
-                </div>
-              </div>
-            </div>
-          `;
-
-          const prevBtn = $('btn-lore-prev');
-          const nextBtn = $('btn-lore-next');
-          if (prevBtn) prevBtn.addEventListener('click', () => this.goTo(this.activeIndex - 1));
-          if (nextBtn) nextBtn.addEventListener('click', () => this.goTo(this.activeIndex + 1));
-
-          this.renderVideosList();
-        },
-
-        renderVideosList() {
           const listEl = $('lore-videos-list');
           if (!listEl) return;
           const lang = ['en', 'pt', 'es'].includes(I18nEngine.lang) ? I18nEngine.lang : 'en';
-          const activeFilm = LORE_DOSSIERS[this.activeIndex] || LORE_DOSSIERS[0];
-          const filmVideos = this.getFilmVideos(activeFilm.id);
+
           const allEntries = LORE_DOSSIERS.flatMap((film) =>
             this.getFilmVideos(film.id).map((vid) => ({ film, vid }))
           );
 
-          const headingEl = $('lore-videos-heading');
-          if (headingEl) {
-            headingEl.textContent = this.scope === 'all'
-              ? I18nEngine.t('lore_videos_heading_all')
-              : `${I18nEngine.t('lore_videos_heading_film')} — ${activeFilm.title.toUpperCase()} (${activeFilm.year})`;
-          }
+          const totalBadge = $('lore-total-badge');
+          if (totalBadge) totalBadge.textContent = String(allEntries.length);
 
-          const btnFilm = $('btn-lore-scope-film');
-          const btnAll = $('btn-lore-scope-all');
-          if (btnFilm) {
-            btnFilm.textContent = `${I18nEngine.t('lore_scope_film')} (${filmVideos.length})`;
-            btnFilm.classList.toggle('is-active', this.scope === 'film');
-          }
-          if (btnAll) {
-            btnAll.textContent = `${I18nEngine.t('lore_scope_all')} (${allEntries.length})`;
-            btnAll.classList.toggle('is-active', this.scope === 'all');
-          }
+          document.querySelectorAll('#lore-subtabs [data-lore-filter]').forEach((btn) => {
+            const id = btn.dataset.loreFilter;
+            const on = id === this.activeFilter;
+            btn.classList.toggle('is-active', on);
+            btn.setAttribute('aria-selected', on ? 'true' : 'false');
+            const countEl = btn.querySelector('[data-lore-count]');
+            if (countEl) {
+              countEl.textContent = String(this.getFilmVideos(id).length);
+            }
+          });
 
-          const entries = this.scope === 'all'
+          const entries = this.activeFilter === 'all'
             ? allEntries
-            : filmVideos.map((vid) => ({ film: activeFilm, vid }));
+            : allEntries.filter(({ film }) => film.id === this.activeFilter);
+
+          const liveCount = entries.filter(({ vid }) => Boolean(vid.youtubeUrl && vid.youtubeUrl.trim())).length;
+          const soonCount = entries.length - liveCount;
+
+          const summaryEl = $('lore-sequence-summary');
+          if (summaryEl) {
+            if (this.activeFilter === 'all') {
+              summaryEl.textContent = `${entries.length} ${I18nEngine.t('lore_summary_seq')}`;
+            } else {
+              const filmObj = LORE_DOSSIERS.find((d) => d.id === this.activeFilter);
+              const filmLabel = filmObj ? `${filmObj.title} (${filmObj.year})` : '';
+              summaryEl.textContent = `${filmLabel} • ${entries.length} ${I18nEngine.t('lore_summary_seq')}`;
+            }
+          }
+
+          const countBadge = $('lore-live-count-badge');
+          if (countBadge) {
+            countBadge.textContent = `${liveCount} ${I18nEngine.t('lore_summary_live')} • ${soonCount} ${I18nEngine.t('lore_summary_soon')}`;
+          }
 
           const ytIconSvg = '<svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>';
 
-          const rowsHtml = entries.map(({ film, vid }) => {
+          const rowsHtml = entries.map(({ film, vid }, idx) => {
+            const seqNum = String(idx + 1).padStart(2, '0');
             const thumb = vid.thumb || LORE_ARTWORK[film.id] || ARTWORK.hero;
             const titleText = (vid.title && (vid.title[lang] || vid.title.en)) || `${film.title} (${film.year})`;
             const descText = (vid.povDesc && (vid.povDesc[lang] || vid.povDesc.en)) || '';
@@ -5823,6 +5723,7 @@
             const inner = `
               <div class="relative w-full sm:w-64 md:w-80 aspect-video shrink-0 overflow-hidden bg-black">
                 <img src="${escapeHtml(thumb)}" alt="${escapeHtml(titleText)}" loading="lazy" decoding="async" class="h-full w-full object-contain transition duration-300 group-hover:scale-105" />
+                <span class="font-mono-hud absolute top-2 left-2 rounded bg-[var(--t-red)] px-2 py-0.5 text-[10px] font-black text-white shadow">#${seqNum}</span>
                 <span class="font-mono-hud absolute top-2 right-2 rounded bg-black/85 border border-white/25 px-1.5 py-0.5 text-[10px] font-bold text-white shadow">${escapeHtml(vid.duration || '12–20 MIN')}</span>
               </div>
 
@@ -5834,9 +5735,9 @@
                     <span class="rounded border border-white/20 bg-white/10 px-2 py-0.5 text-[10px] font-bold uppercase text-slate-200">${escapeHtml(film.title)} (${escapeHtml(film.year)})</span>
                     <span class="rounded border border-[rgba(var(--t-accent-rgb),0.45)] bg-[rgba(var(--t-accent-rgb),0.14)] px-2 py-0.5 text-[10px] font-bold uppercase text-[var(--t-accent-light)]">${escapeHtml(I18nEngine.t('univ_lore_pov_tag'))}</span>
                   </div>
-                  <h4 class="text-base sm:text-lg font-black text-white leading-snug group-hover:text-[var(--t-accent-light)] transition">
+                  <h3 class="text-base sm:text-lg font-black text-white leading-snug group-hover:text-[var(--t-accent-light)] transition">
                     ${escapeHtml(titleText)}
-                  </h4>
+                  </h3>
                   <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escapeHtml(descText)}</p>
                 </div>
 
@@ -5863,7 +5764,7 @@
             `;
           }).join('');
 
-          const moreNoteHtml = this.scope === 'film'
+          const moreNoteHtml = this.activeFilter !== 'all'
             ? `<div class="rounded-lg border border-dashed border-white/15 bg-black/35 px-4 py-3 text-center font-mono-hud text-xs text-slate-400">${escapeHtml(I18nEngine.t('lore_more_soon'))}</div>`
             : '';
 
