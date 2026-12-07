@@ -2022,7 +2022,9 @@
           lore_tab_all: 'ALL IN SEQUENCE',
           lore_summary_seq: 'EPISODES IN SEQUENCE • 12–20 MIN EACH',
           lore_summary_live: 'LIVE',
+          lore_summary_ready: 'READY / SCHEDULED',
           lore_summary_soon: 'COMING SOON',
+          lore_btn_scheduled: 'PREMIERES DEC 11 ON YOUTUBE ↗',
           lore_main_threat: 'MAIN THREAT',
           lore_timeline: 'TIMELINE',
           lore_watch_film: 'WATCH FULL FILM ↗',
@@ -2336,7 +2338,9 @@
           lore_tab_all: 'TODOS EM SEQUÊNCIA',
           lore_summary_seq: 'EPISÓDIOS EM SEQUÊNCIA • 12–20 MIN CADA',
           lore_summary_live: 'NO AR',
+          lore_summary_ready: 'PRONTO / PROGRAMADO',
           lore_summary_soon: 'EM BREVE',
+          lore_btn_scheduled: 'ESTREIA 11 DEZ NO YOUTUBE ↗',
           lore_main_threat: 'AMEAÇA PRINCIPAL',
           lore_timeline: 'LINHA DO TEMPO',
           lore_watch_film: 'ONDE ASSISTIR ↗',
@@ -2650,7 +2654,9 @@
           lore_tab_all: 'TODOS EN SECUENCIA',
           lore_summary_seq: 'EPISODIOS EN SECUENCIA • 12–20 MIN CADA UNO',
           lore_summary_live: 'AL AIRE',
+          lore_summary_ready: 'LISTO / PROGRAMADO',
           lore_summary_soon: 'PRÓXIMAMENTE',
+          lore_btn_scheduled: 'ESTRENO 11 DIC EN YOUTUBE ↗',
           lore_main_threat: 'AMENAZA PRINCIPAL',
           lore_timeline: 'LÍNEA TEMPORAL',
           lore_watch_film: 'DÓNDE VER ↗',
@@ -5480,19 +5486,21 @@
       const LORE_EXPLAINED_VIDEOS = {
         t1: [
           {
-            epCode: 'MOVIE 1 • LORE #01',
-            duration: '12–20 MIN',
-            thumb: './assets/lore_thumbs/lore_vid_t1.webp',
+            epCode: 'ARCHIVE 01 • ZERO HOUR',
+            status: 'scheduled',
+            releaseDate: { en: '✓ READY • DEC 11', pt: '✓ PRONTO • 11 DEZ', es: '✓ LISTO • 11 DIC' },
+            duration: '18:56',
+            thumb: './assets/lore_thumbs/lore_vid_t1.webp?v=2',
             youtubeUrl: '',
             title: {
-              en: 'MOVIE 1 LORE — SKYNET POINT OF VIEW',
-              pt: 'FILME 1 LORE — PONTO DE VISTA DA SKYNET',
-              es: 'PELÍCULA 1 LORE — PUNTO DE VISTA DE SKYNET'
+              en: 'MOVIE 1 LORE — ZERO HOUR (Why Skynet Really Attacked? • 1984 Lore File)',
+              pt: 'FILME 1 LORE — ZERO HOUR (Por Que a Skynet Realmente Atacou? • Arquivo 1984)',
+              es: 'PELÍCULA 1 LORE — ZERO HOUR (¿Por Qué Atacó Skynet? • Archivo 1984)'
             },
             povDesc: {
-              en: 'Skynet’s first desperate time-displacement strike in 1984 — why it targeted Sarah Connor and how the bootstrap paradox began from Skynet’s side.',
-              pt: 'O primeiro ataque temporal desesperado da Skynet em 1984 — por que Sarah Connor era o alvo e como o paradoxo começou pelo lado da Skynet.',
-              es: 'El primer ataque temporal desesperado de Skynet en 1984 — por qué eligió a Sarah Connor y cómo empezó la paradoja desde el lado de Skynet.'
+              en: 'Archive 01 ("Zero Hour") — Skynet itself opens its classified 1984 tactical file (+ Behind the Scenes). Ready and scheduled for Dec 11 on YouTube.',
+              pt: 'Arquivo 01 ("Zero Hour") — A própria Skynet abre seu dossiê tático secreto de 1984 (+ Bastidores). Pronto e programado para 11 de dezembro no YouTube.',
+              es: 'Archivo 01 ("Zero Hour") — La propia Skynet abre su expediente táctico secreto de 1984 (+ Detrás de Cámaras). Listo y programado para el 11 de dic. en YouTube.'
             }
           }
         ],
@@ -5650,7 +5658,8 @@
 
           const allVideos = LORE_DOSSIERS.flatMap((film) => this.getFilmVideos(film.id));
           const liveCount = allVideos.filter((vid) => Boolean(vid.youtubeUrl && vid.youtubeUrl.trim())).length;
-          const soonCount = allVideos.length - liveCount;
+          const readyCount = allVideos.filter((vid) => !(vid.youtubeUrl && vid.youtubeUrl.trim()) && vid.status === 'scheduled').length;
+          const soonCount = allVideos.length - liveCount - readyCount;
 
           const summaryEl = $('lore-sequence-summary');
           if (summaryEl) {
@@ -5659,10 +5668,15 @@
 
           const countBadge = $('lore-live-count-badge');
           if (countBadge) {
-            countBadge.textContent = `${liveCount} ${I18nEngine.t('lore_summary_live')} • ${soonCount} ${I18nEngine.t('lore_summary_soon')}`;
+            const parts = [];
+            if (liveCount > 0) parts.push(`${liveCount} ${I18nEngine.t('lore_summary_live')}`);
+            if (readyCount > 0) parts.push(`${readyCount} ${I18nEngine.t('lore_summary_ready')}`);
+            if (soonCount > 0 || parts.length === 0) parts.push(`${soonCount} ${I18nEngine.t('lore_summary_soon')}`);
+            countBadge.textContent = parts.join(' • ');
           }
 
           const ytIconSvg = '<svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>';
+          const ytChannelSubUrl = ((config.links && config.links.youtube) || 'https://www.youtube.com/@Echoes_of_Skynet') + '?sub_confirmation=1';
 
           listEl.innerHTML = LORE_DOSSIERS.map((film) => {
             const posterSrc = LORE_ARTWORK[film.id] || ARTWORK[film.cover] || ARTWORK.hero;
@@ -5677,13 +5691,19 @@
               const titleText = (vid.title && (vid.title[lang] || vid.title.en)) || `${filmTag} LORE — SKYNET POINT OF VIEW`;
               const descText = (vid.povDesc && (vid.povDesc[lang] || vid.povDesc.en)) || '';
               const hasLink = Boolean(vid.youtubeUrl && vid.youtubeUrl.trim());
+              const isScheduled = !hasLink && vid.status === 'scheduled';
+              const relText = vid.releaseDate ? (vid.releaseDate[lang] || vid.releaseDate.en || '') : '';
               const statusClass = hasLink
                 ? 'bg-emerald-500 text-black border-emerald-400'
-                : 'bg-amber-500/20 text-amber-200 border-amber-400/60';
+                : (isScheduled
+                  ? 'bg-emerald-500 text-black border-emerald-400'
+                  : 'bg-amber-500/20 text-amber-200 border-amber-400/60');
               const statusText = hasLink
                 ? I18nEngine.t('s1_status_live')
-                : I18nEngine.t('univ_coming_soon');
-              const cardBorder = hasLink
+                : (isScheduled
+                  ? (relText || I18nEngine.t('s1_status_ready'))
+                  : I18nEngine.t('univ_coming_soon'));
+              const cardBorder = hasLink || isScheduled
                 ? 'border-emerald-500/60 hover:border-emerald-400'
                 : 'border-white/15 hover:border-amber-400/60';
 
@@ -5708,15 +5728,19 @@
                   <div class="pt-0.5">
                     ${hasLink
                       ? `<span class="hud-btn-primary font-mono-hud inline-flex items-center gap-1.5 rounded px-4 py-2 text-xs font-bold uppercase tracking-wider">${ytIconSvg}<span>${escapeHtml(I18nEngine.t('univ_lore_watch_btn'))}</span></span>`
-                      : `<button type="button" data-lore-soon="${escapeHtml(vid.epCode)}" class="hud-btn-steel font-mono-hud inline-flex items-center gap-1.5 rounded border-amber-400/60 bg-amber-500/15 px-4 py-2 text-xs font-bold uppercase tracking-wider text-amber-100 hover:border-amber-400 hover:bg-amber-500/20"><span class="text-[#ff0033]">${ytIconSvg}</span><span>${escapeHtml(I18nEngine.t('univ_lore_soon_btn'))}</span></button>`
+                      : (isScheduled
+                        ? `<span class="hud-btn-primary font-mono-hud inline-flex items-center gap-1.5 rounded px-4 py-2 text-xs font-bold uppercase tracking-wider">${ytIconSvg}<span>${escapeHtml(I18nEngine.t('lore_btn_scheduled'))}</span></span>`
+                        : `<button type="button" data-lore-soon="${escapeHtml(vid.epCode)}" class="hud-btn-steel font-mono-hud inline-flex items-center gap-1.5 rounded border-amber-400/60 bg-amber-500/15 px-4 py-2 text-xs font-bold uppercase tracking-wider text-amber-100 hover:border-amber-400 hover:bg-amber-500/20"><span class="text-[#ff0033]">${ytIconSvg}</span><span>${escapeHtml(I18nEngine.t('univ_lore_soon_btn'))}</span></button>`
+                      )
                     }
                   </div>
                 </div>
               `;
 
-              if (hasLink) {
+              if (hasLink || isScheduled) {
+                const targetUrl = hasLink ? vid.youtubeUrl.trim() : ytChannelSubUrl;
                 return `
-                  <a href="${escapeHtml(vid.youtubeUrl.trim())}" target="_blank" rel="noopener noreferrer" class="season1-ep-row group rounded-lg overflow-hidden flex flex-col lg:flex-row lg:items-center bg-black/55 border ${cardBorder} transition">
+                  <a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" class="season1-ep-row group rounded-lg overflow-hidden flex flex-col lg:flex-row lg:items-center bg-black/55 border ${cardBorder} transition">
                     ${videoInner}
                   </a>
                 `;
