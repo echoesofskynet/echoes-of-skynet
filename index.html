@@ -630,17 +630,17 @@
 
     <!-- TOP TACTICAL NAVIGATION BAR (FIXED ON SCROLL) -->
     <header id="main-header" class="fixed top-0 left-0 right-0 z-40 border-b border-white/10 bg-[#050609]/92 backdrop-blur-md shadow-[0_6px_28px_rgba(0,0,0,0.65)]">
-      <div class="mx-auto flex max-w-7xl items-center justify-between gap-1.5 sm:gap-3 px-2.5 sm:px-4 py-2 sm:py-2.5">
+      <div class="mx-auto flex max-w-[1440px] items-center justify-between gap-1.5 sm:gap-2.5 px-2.5 sm:px-4 py-2 sm:py-2.5">
         <!-- Top-Left: 1:1 Channel Avatar + Name -->
-        <a href="#home" id="nav-brand-link" class="flex items-center gap-1.5 sm:gap-3 min-w-0 shrink group">
-          <div class="relative h-8 w-8 sm:h-10 sm:w-10 aspect-square shrink-0 overflow-hidden rounded-full border-2 border-[rgba(var(--t-accent-rgb),0.8)] bg-[#070a10] shadow-md">
+        <a href="#home" id="nav-brand-link" class="flex items-center gap-1.5 sm:gap-2.5 shrink-0 group">
+          <div class="relative h-8 w-8 sm:h-9 sm:w-9 aspect-square shrink-0 overflow-hidden rounded-full border-2 border-[rgba(var(--t-accent-rgb),0.8)] bg-[#070a10] shadow-md">
             <img id="channel-avatar-img" src="./assets/avatar.webp" alt="Echoes of Skynet official channel logo" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
           </div>
-          <div class="min-w-0">
-            <div id="brand-name-display" class="truncate text-[11px] sm:text-sm font-bold uppercase tracking-normal sm:tracking-wider text-slate-100 group-hover:text-white">
+          <div class="shrink-0">
+            <div id="brand-name-display" class="whitespace-nowrap text-[11px] sm:text-xs xl:text-[13px] font-bold uppercase tracking-normal sm:tracking-wide text-slate-100 group-hover:text-white">
               ECHOES OF SKYNET
             </div>
-            <div class="font-mono-hud hidden sm:flex items-center gap-1.5 text-xs text-slate-400 whitespace-nowrap">
+            <div class="font-mono-hud hidden sm:flex items-center gap-1.5 text-[11px] text-slate-400 whitespace-nowrap">
               <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--t-red)]"></span>
               <span>@Echoes_of_Skynet</span>
             </div>
@@ -649,20 +649,20 @@
 
         <!-- Desktop Navigation (7 Clear Individual Tabs for TV & Desktop) -->
         <nav aria-label="Main navigation" class="hidden xl:flex items-center gap-0.5 font-mono-hud text-[11px] xl:text-xs whitespace-nowrap">
-          <a href="#home" data-nav-section="home" data-i18n="nav_home" aria-current="location" class="nav-section-link is-active px-2 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">HOME</a>
-          <a href="#skynet-universe" data-nav-section="skynet-universe" class="nav-section-link nav-featured inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border text-xs xl:text-sm font-black text-white transition whitespace-nowrap">
+          <a href="#home" data-nav-section="home" data-i18n="nav_home" aria-current="location" class="nav-section-link is-active px-1.5 2xl:px-2 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">HOME</a>
+          <a href="#skynet-universe" data-nav-section="skynet-universe" class="nav-section-link nav-featured inline-flex items-center gap-1.5 px-2.5 2xl:px-3 py-1.5 rounded-md border text-xs 2xl:text-sm font-black text-white transition whitespace-nowrap">
             <span class="inline-block h-2 w-2 rounded-full bg-[var(--t-red)] animate-pulse shrink-0"></span>
             <span data-i18n="nav_season1">ECHOES UNIVERSE</span>
           </a>
-          <a href="#quiz" data-nav-section="quiz" data-i18n="nav_quiz" class="nav-section-link px-2 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">QUIZ</a>
-          <a href="#terminator-movies" data-nav-section="terminator-movies" data-i18n="nav_movies" class="nav-section-link px-2 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">MOVIES</a>
-          <a href="#lore-explained" data-nav-section="lore-explained" data-i18n="nav_lore" class="nav-section-link px-2 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">LORE</a>
-          <a href="#extra" data-nav-section="extra" data-i18n="nav_extra" class="nav-section-link px-2 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">EXTRA</a>
-          <a href="#about-creator" data-nav-section="about-creator" data-i18n="nav_about" class="nav-section-link px-2 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">WHO I AM</a>
+          <a href="#quiz" data-nav-section="quiz" data-i18n="nav_quiz" class="nav-section-link px-1.5 2xl:px-2 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">QUIZ</a>
+          <a href="#terminator-movies" data-nav-section="terminator-movies" data-i18n="nav_movies" class="nav-section-link px-1.5 2xl:px-2 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">MOVIES</a>
+          <a href="#lore-explained" data-nav-section="lore-explained" data-i18n="nav_lore" class="nav-section-link px-1.5 2xl:px-2 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">LORE</a>
+          <a href="#extra" data-nav-section="extra" data-i18n="nav_extra" class="nav-section-link px-1.5 2xl:px-2 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">EXTRA</a>
+          <a href="#about-creator" data-nav-section="about-creator" data-i18n="nav_about" class="nav-section-link px-1.5 2xl:px-2 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">WHO I AM</a>
         </nav>
 
         <!-- Top-Right Utility Controls: YouTube + Language (EN/PT/ES) + MOTION + MUSIC + Color Themes (Rainbow-only on Mobile) -->
-        <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+        <div class="flex items-center gap-1 sm:gap-1.5 2xl:gap-2 shrink-0">
           <!-- Official YouTube Logo Link -->
           <a id="nav-yt-logo" href="https://www.youtube.com/@Echoes_of_Skynet" target="_blank" rel="noopener noreferrer" class="hud-btn-steel hidden sm:flex h-8 w-8 items-center justify-center rounded border-[#ff0033]/40 hover:border-[#ff0033] hover:bg-[#ff0033]/15" title="Echoes of Skynet on YouTube" aria-label="Echoes of Skynet on YouTube">
             <svg class="h-4 w-4 text-[#ff0033]" viewBox="0 0 24 24" fill="currentColor">
@@ -677,14 +677,14 @@
             <button type="button" data-lang-pick="es" class="lang-btn rounded px-1.5 sm:px-2 py-0.5 sm:py-1" title="Español" aria-label="Español">ES</button>
           </div>
 
-          <button id="btn-reel-toggle" type="button" class="hud-btn-steel font-mono-hud hidden sm:flex h-8 items-center gap-1.5 rounded px-2.5 text-xs whitespace-nowrap shrink-0" title="Turn background animation on or off">
+          <button id="btn-reel-toggle" type="button" class="hud-btn-steel font-mono-hud hidden sm:flex h-8 items-center gap-1.5 rounded px-2 text-xs whitespace-nowrap shrink-0" title="Turn background animation on or off">
             <span id="nav-reel-dot" class="rec-dot inline-block h-2 w-2 rounded-full bg-[var(--t-red)]"></span>
             <span id="label-reel" class="hidden md:inline">MOTION: ON</span>
           </button>
 
           <!-- Music ON/OFF + Volume Down (-) / Up (+) Controls -->
           <div id="music-controls" class="flex h-7 sm:h-8 items-center rounded border border-white/15 bg-black/55 overflow-hidden font-mono-hud text-xs shrink-0" role="group" aria-label="Music controls">
-            <button id="btn-sound-toggle" type="button" class="flex h-full items-center justify-center gap-1.5 px-2 sm:px-2.5 text-slate-200 hover:bg-white/10 hover:text-white transition whitespace-nowrap shrink-0" title="Turn background music and sound effects on or off">
+            <button id="btn-sound-toggle" type="button" class="flex h-full items-center justify-center gap-1.5 px-2 text-slate-200 hover:bg-white/10 hover:text-white transition whitespace-nowrap shrink-0" title="Turn background music and sound effects on or off">
               <svg id="icon-sound-on" class="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-[var(--t-accent-soft)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M11 5L6 9H2v6h4l5 4V5z" />
                 <path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" stroke-linecap="round" />
@@ -696,12 +696,12 @@
               <span id="label-sound" class="hidden md:inline">MUSIC: ON</span>
             </button>
             <button id="btn-vol-down" type="button" class="flex h-full items-center justify-center border-l border-white/15 px-1.5 sm:px-2 text-sm font-black leading-none text-slate-200 hover:bg-white/10 hover:text-white transition shrink-0" title="Decrease music volume" aria-label="Decrease music volume">−</button>
-            <span id="label-vol-pct" class="hidden lg:inline px-1.5 text-[10px] font-bold text-[var(--t-accent-soft)] select-none">30%</span>
+            <span id="label-vol-pct" class="hidden 2xl:inline px-1.5 text-[10px] font-bold text-[var(--t-accent-soft)] select-none">30%</span>
             <button id="btn-vol-up" type="button" class="flex h-full items-center justify-center border-l border-white/15 px-1.5 sm:px-2 text-sm font-black leading-none text-slate-200 hover:bg-white/10 hover:text-white transition shrink-0" title="Increase music volume" aria-label="Increase music volume">+</button>
           </div>
 
           <!-- 4 Dark Color Theme Options (Desktop/Tablet) + Rainbow Auto-Randomizer (Always Visible, Only Dot on Mobile) -->
-          <div id="theme-switcher" class="flex h-7 sm:h-8 items-center justify-center gap-1.5 sm:gap-2 rounded border border-white/15 bg-black/55 px-1.5 sm:px-2.5 shrink-0" role="group" aria-label="Choose color theme">
+          <div id="theme-switcher" class="flex h-7 sm:h-8 items-center justify-center gap-1.5 rounded border border-white/15 bg-black/55 px-1.5 sm:px-2 shrink-0" role="group" aria-label="Choose color theme">
             <button type="button" data-theme-pick="red" class="theme-dot is-active hidden sm:inline-block h-4 w-4 shrink-0 rounded-full bg-[#ef233c]" title="Red Theme" aria-label="Red Theme"></button>
             <button type="button" data-theme-pick="blue" class="theme-dot hidden sm:inline-block h-4 w-4 shrink-0 rounded-full bg-[#38bdf8]" title="Blue Theme" aria-label="Blue Theme"></button>
             <button type="button" data-theme-pick="purple" class="theme-dot hidden sm:inline-block h-4 w-4 shrink-0 rounded-full bg-[#a855f7]" title="Purple Theme" aria-label="Purple Theme"></button>
