@@ -2906,6 +2906,7 @@
           if (!I18N_DICT[code]) code = 'en';
           this.lang = code;
           Storage.set(LANG_STORAGE_KEY, code);
+          try { localStorage.setItem('cts_lang', code); } catch {}
           if (typeof VoiceReaderEngine !== 'undefined') VoiceReaderEngine.stop();
           this.applyStatic();
           if (typeof renderAboutSection === 'function') renderAboutSection();
@@ -2927,8 +2928,11 @@
         },
 
         init() {
-          const saved = Storage.get(LANG_STORAGE_KEY, 'en');
+          let ctsSaved = null;
+          try { ctsSaved = localStorage.getItem('cts_lang'); } catch {}
+          const saved = (ctsSaved && I18N_DICT[ctsSaved]) ? ctsSaved : Storage.get(LANG_STORAGE_KEY, 'en');
           this.lang = I18N_DICT[saved] ? saved : 'en';
+          Storage.set(LANG_STORAGE_KEY, this.lang);
           document.querySelectorAll('#lang-switcher [data-lang-pick]').forEach((btn) => {
             btn.addEventListener('click', () => {
               SoundFX.click();
