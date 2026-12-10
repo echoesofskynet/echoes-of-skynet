@@ -709,7 +709,7 @@
               <span id="label-sound" class="hidden md:inline">MUSIC: ON</span>
             </button>
             <button id="btn-vol-down" type="button" class="flex h-full items-center justify-center border-l border-white/15 px-1.5 sm:px-2 text-sm font-black leading-none text-slate-200 hover:bg-white/10 hover:text-white transition shrink-0" title="Decrease music volume" aria-label="Decrease music volume">−</button>
-            <span id="label-vol-pct" class="hidden 2xl:inline px-1.5 text-[10px] font-bold text-[var(--t-accent-soft)] select-none">30%</span>
+            <span id="label-vol-pct" class="inline-flex items-center justify-center px-1.5 text-[10px] font-bold text-[var(--t-accent-soft)] tabular-nums select-none">30%</span>
             <button id="btn-vol-up" type="button" class="flex h-full items-center justify-center border-l border-white/15 px-1.5 sm:px-2 text-sm font-black leading-none text-slate-200 hover:bg-white/10 hover:text-white transition shrink-0" title="Increase music volume" aria-label="Increase music volume">+</button>
           </div>
 
@@ -1617,13 +1617,13 @@
             <div id="about-tags-wrap" class="flex flex-wrap items-center gap-2 font-mono-hud text-xs"></div>
 
             <div class="pt-1 flex flex-wrap items-center gap-3">
-              <a id="about-yt-subscribe" href="https://www.youtube.com/@Echoes_of_Skynet" target="_blank" rel="noopener noreferrer" class="hud-btn-primary font-mono-hud inline-flex items-center gap-2 rounded px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider">
+              <a id="about-yt-subscribe" href="https://www.youtube.com/@Echoes_of_Skynet?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="hud-btn-primary font-mono-hud inline-flex items-center gap-2 rounded px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider">
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
                 </svg>
                 <span data-i18n="about_subscribe_btn">SUBSCRIBE ON YOUTUBE ↗</span>
               </a>
-              <a id="about-buy-coffee" href="#buy-me-a-coffee" class="bmac-link font-mono-hud inline-flex items-center gap-2 rounded border border-amber-400/70 bg-amber-400/18 px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-200 hover:bg-amber-400 hover:text-black transition">
+              <a id="about-buy-coffee" href="https://buymeacoffee.com/clever_tales_studios" target="_blank" rel="noopener noreferrer" class="bmac-link font-mono-hud inline-flex items-center gap-2 rounded border border-amber-400/70 bg-amber-400/18 px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-200 hover:bg-amber-400 hover:text-black transition">
                 <span>☕</span>
                 <span data-i18n="bmac_btn">BUY ME A COFFEE</span>
               </a>
@@ -1685,8 +1685,12 @@
         <div>
           <span id="footer-brand-name" class="text-white font-semibold">ECHOES OF SKYNET</span> • <span data-i18n="footer_quote">"NO FATE BUT WHAT WE MAKE"</span>
         </div>
-        <div class="flex items-center gap-3">
-          <a href="#buy-me-a-coffee" class="bmac-link inline-flex items-center gap-2 rounded-md border border-amber-400/60 bg-amber-400/15 px-3.5 py-2 text-xs font-bold text-amber-200 hover:bg-amber-400 hover:text-black transition">
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="https://echoesofskynet.github.io/clever-tales-studios/" class="hud-btn-steel inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-xs font-bold text-slate-200 hover:text-white transition">
+            <span>←</span>
+            <span>CLEVER TALES STUDIOS HUB</span>
+          </a>
+          <a href="https://buymeacoffee.com/clever_tales_studios" target="_blank" rel="noopener noreferrer" class="bmac-link inline-flex items-center gap-2 rounded-md border border-amber-400/60 bg-amber-400/15 px-3.5 py-2 text-xs font-bold text-amber-200 hover:bg-amber-400 hover:text-black transition">
             <span>☕</span>
             <span data-i18n="bmac_btn">BUY ME A COFFEE</span>
           </a>
@@ -3180,7 +3184,13 @@
         playing: false,
         userPaused: false,
         ducked: false,
-        volume: 0.30,
+        volume: (() => {
+          try {
+            const saved = Number(localStorage.getItem('cts_music_vol_v1'));
+            if (Number.isFinite(saved) && saved >= 10 && saved <= 100) return saved / 100;
+          } catch {}
+          return 0.30;
+        })(),
         elapsed: 0,
         stepIndex: 0,
         nextNoteTime: 0,
@@ -3568,6 +3578,9 @@
         setVolume(pct) {
           const clamped = Math.max(0, Math.min(100, Math.round(Number(pct))));
           this.volume = clamped / 100;
+          if (clamped >= 10) {
+            try { localStorage.setItem('cts_music_vol_v1', String(clamped)); } catch {}
+          }
           if (this.masterGain && SoundFX.ctx && this.playing) {
             if (SoundFX.ctx.state === 'suspended') {
               SoundFX.ctx.resume().catch(() => {});
