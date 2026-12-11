@@ -818,28 +818,39 @@
                 <span data-i18n="dev_badge">SITE UNDER DEVELOPMENT</span>
               </span>
             </div>
-            <span id="hud-clock" class="text-[var(--t-accent-soft)]">00:00:00</span>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <button id="btn-track-next" type="button" class="inline-flex items-center gap-1.5 rounded border border-white/20 bg-black/60 px-2.5 py-0.5 text-[10px] font-bold text-slate-200 hover:border-[var(--t-accent)] hover:text-white transition cursor-pointer" title="Next soundtrack">
+                <span class="text-[var(--t-red)]">♪</span>
+                <span id="track-name-display" class="max-w-[130px] sm:max-w-none truncate">2029 FUTURE WAR</span>
+                <span class="text-slate-400">⏭</span>
+              </button>
+              <span id="hud-clock" class="hidden sm:inline text-[var(--t-accent-soft)]">00:00:00</span>
+            </div>
           </div>
 
           <!-- Hero Main Copy -->
-          <div class="relative z-10 px-5 py-12 sm:px-9 sm:py-16 max-w-2xl space-y-5">
+          <div class="relative z-10 px-5 py-9 sm:px-9 sm:py-11 max-w-4xl space-y-4">
             <h1 id="hero-title-display" data-i18n="hero_title" class="text-3xl sm:text-5xl font-black uppercase tracking-tight leading-[1.06] text-white">
               CAN YOU SURVIVE SKYNET?
             </h1>
-            <p id="hero-subtitle-display" data-i18n="hero_subtitle" class="text-sm sm:text-lg leading-relaxed text-slate-200 max-w-xl">
+            <p id="hero-subtitle-display" data-i18n="hero_subtitle" class="text-sm sm:text-base leading-relaxed text-slate-200 max-w-2xl">
               Terminator films, Future War lore &amp; the interactive T-800 Quiz.
             </p>
 
-            <div class="flex flex-wrap items-center gap-3 pt-1">
-              <a href="#quiz" id="cta-start-quiz" class="hud-btn-primary font-mono-hud inline-flex items-center gap-2 rounded px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider">
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <a href="#skynet-universe" id="cta-enter-universe" class="hud-btn-primary font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs sm:text-[13px] font-bold uppercase tracking-wider">
+                <span>🎬</span>
+                <span data-i18n="hero_cta_universe">ECHOES UNIVERSE</span>
+              </a>
+              <a href="#quiz" id="cta-start-quiz" class="hud-btn-steel font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs sm:text-[13px] font-bold uppercase tracking-wider border-[rgba(var(--t-accent-rgb),0.45)]">
+                <svg class="h-4 w-4 text-[var(--t-accent-light)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                   <circle cx="12" cy="12" r="9" />
                   <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none" />
                 </svg>
                 <span data-i18n="hero_cta_quiz">PLAY T-800 QUIZ</span>
               </a>
-              <a href="https://youtu.be/wpGskznbjMk" id="cta-watch-trailer" target="_blank" rel="noopener noreferrer" class="hud-btn-steel font-mono-hud inline-flex items-center gap-2 rounded px-4 py-3 text-xs sm:text-sm font-semibold uppercase tracking-wider border-[rgba(var(--t-accent-rgb),0.55)]">
-                <svg class="h-4 w-4 text-[var(--t-red)]" viewBox="0 0 24 24" fill="currentColor">
+              <a href="https://youtu.be/wpGskznbjMk" id="cta-watch-trailer" target="_blank" rel="noopener noreferrer" class="hud-btn-steel font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs sm:text-[13px] font-semibold uppercase tracking-wider border-[#ff0033]/55">
+                <svg class="h-4 w-4 text-[#ff0033]" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
                 </svg>
                 <span data-i18n="hero_cta_trailer">WATCH TRAILER ↗</span>
@@ -1509,20 +1520,17 @@
 
     <!-- FOOTER -->
     <footer class="mt-14 border-t border-white/10 bg-[#050608]/90 backdrop-blur-md">
-      <div class="mx-auto max-w-6xl px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono-hud text-xs text-slate-300">
+      <div class="mx-auto max-w-6xl px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono-hud text-[11px] text-slate-300">
         <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
           <span><span id="footer-brand-name" class="text-white font-semibold">ECHOES OF SKYNET</span> • <span data-i18n="footer_quote">"NO FATE BUT WHAT WE MAKE"</span></span>
           <span class="inline-flex items-center rounded-full border border-amber-400/40 bg-amber-950/50 px-2.5 py-0.5 text-[10px] font-bold text-amber-200" data-i18n="dev_footer">⚙️ Site under active development</span>
         </div>
-        <div class="flex flex-wrap items-center justify-center gap-3">
-          <a href="https://studioclever.github.io/clever-tales-studios/" class="hud-btn-steel inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-xs font-bold text-slate-200 hover:text-white transition">
-            <span>←</span>
-            <span>CLEVER TALES STUDIOS HUB</span>
-          </a>
-          <a href="https://buymeacoffee.com/clever_tales_studios" target="_blank" rel="noopener noreferrer" class="bmac-link inline-flex items-center gap-2 rounded-md border border-amber-400/60 bg-amber-400/15 px-3.5 py-2 text-xs font-bold text-amber-200 hover:bg-amber-400 hover:text-black transition">
-            <span>☕</span>
-            <span data-i18n="bmac_btn">BUY ME A COFFEE</span>
-          </a>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a href="https://studioclever.github.io/clever-tales-studios/" class="hover:text-white transition" data-i18n="footer_back">← Back to Studios Hub</a>
+          <a href="https://www.youtube.com/@Echoes_of_Skynet" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">YouTube ↗</a>
+          <a href="https://studioclever.github.io/clever-tales-studios/bones-and-blood/" class="hover:text-white transition">Bones &amp; Blood →</a>
+          <a href="https://studioclever.github.io/clever-tales-studios/death-plague/" class="hover:text-white transition">Death Plague →</a>
+          <a href="https://buymeacoffee.com/clever_tales_studios" target="_blank" rel="noopener noreferrer" class="bmac-link text-amber-300 hover:text-amber-100 transition font-bold" data-i18n="footer_support">☕ Support ↗</a>
         </div>
       </div>
     </footer>
@@ -1799,6 +1807,7 @@
           toast_lang_changed: '🌐 LANGUAGE: ENGLISH',
           hero_title: 'CAN YOU SURVIVE SKYNET?',
           hero_subtitle: 'Terminator films, Future War lore & the interactive T-800 Quiz.',
+          hero_cta_universe: 'ECHOES UNIVERSE',
           hero_cta_quiz: 'PLAY T-800 QUIZ',
           hero_cta_trailer: 'WATCH TRAILER ↗',
           war_title: 'FUTURE WAR 2029 • RESISTANCE VS SKYNET',
@@ -1980,6 +1989,8 @@
           qr_phone_title: 'OPEN ON PHONE',
           qr_phone_sub: 'Clever Tales Studios Hub',
           footer_quote: '"NO FATE BUT WHAT WE MAKE"',
+          footer_back: '← Back to Studios Hub',
+          footer_support: '☕ Support ↗',
           dev_badge: 'SITE UNDER DEVELOPMENT',
           dev_footer: '⚙️ Site under active development',
           hud_sections: 'SECTIONS',
@@ -2133,6 +2144,7 @@
           toast_lang_changed: '🌐 IDIOMA: PORTUGUÊS',
           hero_title: 'VOCÊ SOBREVIVERIA À SKYNET?',
           hero_subtitle: 'Filmes de O Exterminador do Futuro, história da Guerra do Futuro e o Quiz interativo do T-800.',
+          hero_cta_universe: 'ECHOES UNIVERSE',
           hero_cta_quiz: 'JOGAR QUIZ T-800',
           hero_cta_trailer: 'VER TRAILER ↗',
           war_title: 'GUERRA DO FUTURO 2029 • RESISTÊNCIA VS SKYNET',
@@ -2314,6 +2326,8 @@
           qr_phone_title: 'ABRIR NO CELULAR',
           qr_phone_sub: 'Hub Clever Tales Studios',
           footer_quote: '"NÃO HÁ DESTINO SENÃO AQUELE QUE FAZEMOS"',
+          footer_back: '← Voltar para Clever Tales Studios',
+          footer_support: '☕ Apoiar ↗',
           dev_badge: 'SITE EM DESENVOLVIMENTO',
           dev_footer: '⚙️ Site em desenvolvimento contínuo',
           hud_sections: 'SEÇÕES',
@@ -2467,6 +2481,7 @@
           toast_lang_changed: '🌐 IDIOMA: ESPAÑOL',
           hero_title: '¿SOBREVIVIRÍAS A SKYNET?',
           hero_subtitle: 'Películas de Terminator, historia de la Guerra del Futuro y el Quiz interactivo T-800.',
+          hero_cta_universe: 'ECHOES UNIVERSE',
           hero_cta_quiz: 'JUGAR QUIZ T-800',
           hero_cta_trailer: 'VER TRÁILER ↗',
           war_title: 'GUERRA DEL FUTURO 2029 • RESISTENCIA VS SKYNET',
@@ -2648,6 +2663,8 @@
           qr_phone_title: 'ABRIR EN MÓVIL',
           qr_phone_sub: 'Hub Clever Tales Studios',
           footer_quote: '"NO HAY DESTINO SINO EL QUE HACEMOS"',
+          footer_back: '← Volver a Clever Tales Studios',
+          footer_support: '☕ Apoyar ↗',
           dev_badge: 'SITIO EN DESARROLLO',
           dev_footer: '⚙️ Sitio en desarrollo activo',
           hud_sections: 'SECCIONES',
@@ -3511,6 +3528,29 @@
 
         updateUi() {
           this.syncVolumeUi();
+          const tEl = $('track-name-display');
+          const tr = this.getActiveTrack();
+          if (tEl && tr) tEl.textContent = tr.name;
+        },
+
+        nextTrack() {
+          if (!SoundFX.enabled) {
+            SoundFX.enabled = true;
+            if ($('icon-sound-on')) $('icon-sound-on').classList.remove('hidden');
+            if ($('icon-sound-off')) $('icon-sound-off').classList.add('hidden');
+            if ($('label-sound')) $('label-sound').textContent = I18nEngine.t('music_on');
+          }
+          if (this.volume <= 0) this.volume = 0.30;
+          this.currentTrackIndex = (Math.max(0, this.currentTrackIndex) + 1) % this.TRACKS.length;
+          this.elapsed = 0;
+          this.stepIndex = 0;
+          this.userPaused = false;
+          this.playing = false;
+          clearInterval(this.schedulerId);
+          clearInterval(this.uiTimerId);
+          this.startSynth({ gentleFadeIn: false });
+          const tr = this.getActiveTrack();
+          if (tr) showToast(`♪ ${tr.name}`);
         },
 
         armAutoStart() {
@@ -4259,7 +4299,7 @@
         if ($('social-link-youtube')) $('social-link-youtube').href = ytHref;
         if ($('cta-watch-videos')) $('cta-watch-videos').href = ytHref;
         if ($('nav-yt-logo')) $('nav-yt-logo').href = ytHref;
-        if ($('about-yt-subscribe')) $('about-yt-subscribe').href = ytHref;
+        if ($('about-yt-subscribe')) $('about-yt-subscribe').href = ytHref + (ytHref.includes('?') ? '' : '?sub_confirmation=1');
 
         const coffeeHref = (config.links && config.links.buyMeACoffee || '').trim();
         document.querySelectorAll('.bmac-link').forEach((link) => {
@@ -4969,6 +5009,9 @@
       }
       if ($('btn-vol-up')) {
         $('btn-vol-up').addEventListener('click', () => AmbientMusicEngine.stepVolume(10));
+      }
+      if ($('btn-track-next')) {
+        $('btn-track-next').addEventListener('click', () => AmbientMusicEngine.nextTrack());
       }
 
       document.querySelectorAll('.diff-card').forEach((card) => {
