@@ -11,7 +11,7 @@
   <meta property="og:description" content="Season 1 films, Skynet POV Lore, Music Clips, Behind the Scenes & interactive T-800 Quiz by Clever Tales Studios." />
   <meta property="og:image" content="https://studioclever.github.io/clever-tales-studios/assets/posters/poster_echoes_of_skynet.webp" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="./assets/tailwind.min.css" />
+  <link rel="stylesheet" href="./assets/tailwind.min.css?v=16" />
   <style>
     .max-w-\[1520px\] { max-width: 1520px; }
     :root,
@@ -809,10 +809,14 @@
           </div>
 
           <!-- Top Telemetry Strip -->
-          <div class="relative z-10 flex items-center justify-between gap-2 border-b border-white/10 bg-black/40 px-5 py-2 font-mono-hud text-xs text-slate-300">
-            <div class="flex items-center gap-2.5">
+          <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-black/40 px-5 py-2 font-mono-hud text-xs text-slate-300">
+            <div class="flex flex-wrap items-center gap-2.5">
               <span class="text-[var(--t-red)] font-semibold">SYS.OPTICS // ONLINE</span>
               <span id="hero-handle-display" class="hidden sm:inline text-slate-400">@Echoes_of_Skynet</span>
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-400/45 bg-amber-950/55 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-200">
+                <span class="h-1.5 w-1.5 rounded-full bg-amber-300 animate-pulse"></span>
+                <span data-i18n="dev_badge">SITE UNDER DEVELOPMENT</span>
+              </span>
             </div>
             <span id="hud-clock" class="text-[var(--t-accent-soft)]">00:00:00</span>
           </div>
@@ -1685,8 +1689,9 @@
     <!-- FOOTER -->
     <footer class="mt-14 border-t border-white/10 bg-[#050608]/90 backdrop-blur-md">
       <div class="mx-auto max-w-6xl px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono-hud text-xs text-slate-300">
-        <div>
-          <span id="footer-brand-name" class="text-white font-semibold">ECHOES OF SKYNET</span> • <span data-i18n="footer_quote">"NO FATE BUT WHAT WE MAKE"</span>
+        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+          <span><span id="footer-brand-name" class="text-white font-semibold">ECHOES OF SKYNET</span> • <span data-i18n="footer_quote">"NO FATE BUT WHAT WE MAKE"</span></span>
+          <span class="inline-flex items-center rounded-full border border-amber-400/40 bg-amber-950/50 px-2.5 py-0.5 text-[10px] font-bold text-amber-200" data-i18n="dev_footer">⚙️ Site under active development</span>
         </div>
         <div class="flex flex-wrap items-center justify-center gap-3">
           <a href="https://studioclever.github.io/clever-tales-studios/" class="hud-btn-steel inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-xs font-bold text-slate-200 hover:text-white transition">
@@ -2154,6 +2159,8 @@
           qr_phone_title: 'OPEN ON PHONE',
           qr_phone_sub: 'Clever Tales Studios Hub',
           footer_quote: '"NO FATE BUT WHAT WE MAKE"',
+          dev_badge: 'SITE UNDER DEVELOPMENT',
+          dev_footer: '⚙️ Site under active development',
           hud_sections: 'SECTIONS',
           hud_navigate: 'NAVIGATE',
           hud_select: 'SELECT',
@@ -2486,6 +2493,8 @@
           qr_phone_title: 'ABRIR NO CELULAR',
           qr_phone_sub: 'Hub Clever Tales Studios',
           footer_quote: '"NÃO HÁ DESTINO SENÃO AQUELE QUE FAZEMOS"',
+          dev_badge: 'SITE EM DESENVOLVIMENTO',
+          dev_footer: '⚙️ Site em desenvolvimento contínuo',
           hud_sections: 'SEÇÕES',
           hud_navigate: 'NAVEGAR',
           hud_select: 'ESCOLHER',
@@ -2818,6 +2827,8 @@
           qr_phone_title: 'ABRIR EN MÓVIL',
           qr_phone_sub: 'Hub Clever Tales Studios',
           footer_quote: '"NO HAY DESTINO SINO EL QUE HACEMOS"',
+          dev_badge: 'SITIO EN DESARROLLO',
+          dev_footer: '⚙️ Sitio en desarrollo activo',
           hud_sections: 'SECCIONES',
           hud_navigate: 'NAVEGAR',
           hud_select: 'ELEGIR',
