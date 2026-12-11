@@ -399,15 +399,65 @@
       }
     }
 
-    /* Language Switcher & Voice Narration Button */
-    .lang-btn {
+    /* Language Switcher (1-Click Dropdown) & Voice Narration Button */
+    .lang-dropdown { position: relative; }
+    .lang-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 30px;
+      padding: 0 9px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(5, 8, 14, 0.85);
+      color: #f8fafc;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    @media (min-width: 640px) { .lang-trigger { height: 32px; } }
+    .lang-trigger:hover, .lang-dropdown.is-open .lang-trigger {
+      border-color: var(--t-red);
+      background: rgba(var(--t-accent-rgb), 0.22);
+      box-shadow: 0 0 12px rgba(var(--t-accent-rgb), 0.35);
+    }
+    .lang-caret { font-size: 9px; color: var(--t-accent-soft); transition: transform 0.16s ease; }
+    .lang-dropdown.is-open .lang-caret { transform: rotate(180deg); }
+    .lang-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      min-width: 150px;
+      padding: 5px;
+      border-radius: 9px;
+      border: 1px solid rgba(var(--t-accent-rgb), 0.55);
+      background: rgba(7, 10, 16, 0.98);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.88);
+      z-index: 80;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .lang-dropdown.is-open .lang-menu { display: flex; }
+    .lang-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 6px;
       color: #cbd5e1;
+      cursor: pointer;
+      text-align: left;
       transition: background-color 0.15s ease, color 0.15s ease;
     }
-    .lang-btn:hover { color: #ffffff; }
-    .lang-btn.is-active {
+    .lang-option:hover { background: rgba(255, 255, 255, 0.10); color: #ffffff; }
+    .lang-option.is-active {
       background: var(--t-red);
       color: #ffffff;
+      font-weight: 800;
       box-shadow: 0 0 10px rgba(var(--t-accent-rgb), 0.55);
     }
     .voice-btn.is-speaking {
@@ -683,11 +733,18 @@
             </svg>
           </a>
 
-          <!-- Quick Language Switcher (EN | PT | ES) -->
-          <div id="lang-switcher" class="flex h-7 sm:h-8 items-center gap-0.5 rounded border border-white/15 bg-black/55 p-0.5 font-mono-hud text-[10px] sm:text-[11px] font-bold shrink-0" role="group" aria-label="Choose language">
-            <button type="button" data-lang-pick="en" class="lang-btn is-active rounded px-1.5 sm:px-2 py-0.5 sm:py-1" title="English" aria-label="English">EN</button>
-            <button type="button" data-lang-pick="pt" class="lang-btn rounded px-1.5 sm:px-2 py-0.5 sm:py-1" title="Português" aria-label="Português">PT</button>
-            <button type="button" data-lang-pick="es" class="lang-btn rounded px-1.5 sm:px-2 py-0.5 sm:py-1" title="Español" aria-label="Español">ES</button>
+          <!-- Quick Language Switcher (1-Click Dropdown) -->
+          <div id="lang-switcher" class="lang-dropdown font-mono-hud text-[10px] sm:text-[11px] font-bold shrink-0">
+            <button type="button" id="lang-trigger" class="lang-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Choose language">
+              <span aria-hidden="true">🌐</span>
+              <span id="lang-current">EN</span>
+              <span class="lang-caret" aria-hidden="true">▾</span>
+            </button>
+            <div id="lang-menu" class="lang-menu" role="listbox" aria-label="Language options">
+              <button type="button" data-lang-pick="en" role="option" class="lang-option is-active" title="English"><span>🇺🇸 English</span><span>EN</span></button>
+              <button type="button" data-lang-pick="pt" role="option" class="lang-option" title="Português"><span>🇧🇷 Português</span><span>PT</span></button>
+              <button type="button" data-lang-pick="es" role="option" class="lang-option" title="Español"><span>🇪🇸 Español</span><span>ES</span></button>
+            </div>
           </div>
 
           <button id="btn-reel-toggle" type="button" class="hud-btn-steel font-mono-hud hidden sm:flex h-8 items-center gap-1.5 rounded px-2 text-xs whitespace-nowrap shrink-0" title="Turn background animation on or off">
@@ -1657,10 +1714,10 @@
 
               <div class="rounded-lg border border-white/15 bg-black/55 p-3 flex flex-col items-center gap-2 text-center">
                 <div class="bg-white p-2 rounded-md shadow-lg">
-                  <img id="qr-secondary-img" src="./assets/qr_site.svg" alt="QR Code to open Echoes of Skynet on your phone" loading="lazy" decoding="async" class="h-28 w-28 sm:h-32 sm:w-32 block" />
+                  <img id="qr-secondary-img" src="./assets/qr_site.svg?v=2" alt="QR Code to open Clever Tales Studios main hub on your phone" loading="lazy" decoding="async" class="h-28 w-28 sm:h-32 sm:w-32 block" />
                 </div>
                 <div id="qr-secondary-title" data-i18n="qr_phone_title" class="font-mono-hud text-xs font-bold text-amber-200 uppercase">OPEN ON PHONE</div>
-                <div id="qr-secondary-sub" data-i18n="qr_phone_sub" class="font-mono-hud text-[11px] text-slate-400">Quiz &amp; Support</div>
+                <div id="qr-secondary-sub" data-i18n="qr_phone_sub" class="font-mono-hud text-[11px] text-slate-400">Clever Tales Studios Hub</div>
               </div>
             </div>
           </div>
@@ -2149,7 +2206,7 @@
           qr_desc: 'Point your phone camera at the TV screen to subscribe on YouTube or open this portal on your phone in 1 second.',
           qr_yt_title: 'YOUTUBE CHANNEL',
           qr_phone_title: 'OPEN ON PHONE',
-          qr_phone_sub: 'Quiz & Support',
+          qr_phone_sub: 'Clever Tales Studios Hub',
           footer_quote: '"NO FATE BUT WHAT WE MAKE"',
           hud_sections: 'SECTIONS',
           hud_navigate: 'NAVIGATE',
@@ -2481,7 +2538,7 @@
           qr_desc: 'Aponte a câmera do celular para a tela da TV para se inscrever no YouTube ou abrir este site no celular em 1 segundo.',
           qr_yt_title: 'CANAL NO YOUTUBE',
           qr_phone_title: 'ABRIR NO CELULAR',
-          qr_phone_sub: 'Quiz e Apoio',
+          qr_phone_sub: 'Hub Clever Tales Studios',
           footer_quote: '"NÃO HÁ DESTINO SENÃO AQUELE QUE FAZEMOS"',
           hud_sections: 'SEÇÕES',
           hud_navigate: 'NAVEGAR',
@@ -2813,7 +2870,7 @@
           qr_desc: 'Apunta la cámara de tu teléfono a la pantalla de la TV para suscribirte en YouTube o abrir este sitio en tu móvil en 1 segundo.',
           qr_yt_title: 'CANAL DE YOUTUBE',
           qr_phone_title: 'ABRIR EN MÓVIL',
-          qr_phone_sub: 'Quiz y Apoyo',
+          qr_phone_sub: 'Hub Clever Tales Studios',
           footer_quote: '"NO HAY DESTINO SINO EL QUE HACEMOS"',
           hud_sections: 'SECCIONES',
           hud_navigate: 'NAVEGAR',
@@ -2904,8 +2961,12 @@
             const val = this.t(key);
             if (typeof val === 'string') el.setAttribute('placeholder', val);
           });
+          const langCurrent = document.getElementById('lang-current');
+          if (langCurrent) langCurrent.textContent = this.lang.toUpperCase();
           document.querySelectorAll('#lang-switcher [data-lang-pick]').forEach((btn) => {
-            btn.classList.toggle('is-active', btn.dataset.langPick === this.lang);
+            const active = btn.dataset.langPick === this.lang;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-selected', String(active));
           });
 
           // Sync dynamic toggle button labels
@@ -2919,11 +2980,20 @@
           }
         },
 
+        setMenuOpen(open) {
+          const sw = document.getElementById('lang-switcher');
+          const tr = document.getElementById('lang-trigger');
+          if (!sw || !tr) return;
+          sw.classList.toggle('is-open', open);
+          tr.setAttribute('aria-expanded', String(open));
+        },
+
         setLang(code, announce = false) {
           if (!I18N_DICT[code]) code = 'en';
           this.lang = code;
           Storage.set(LANG_STORAGE_KEY, code);
           try { localStorage.setItem('cts_lang', code); } catch {}
+          this.setMenuOpen(false);
           if (typeof VoiceReaderEngine !== 'undefined') VoiceReaderEngine.stop();
           this.applyStatic();
           if (typeof renderAboutSection === 'function') renderAboutSection();
@@ -2950,11 +3020,26 @@
           const saved = (ctsSaved && I18N_DICT[ctsSaved]) ? ctsSaved : Storage.get(LANG_STORAGE_KEY, 'en');
           this.lang = I18N_DICT[saved] ? saved : 'en';
           Storage.set(LANG_STORAGE_KEY, this.lang);
+          const trigger = document.getElementById('lang-trigger');
+          if (trigger) {
+            trigger.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const sw = document.getElementById('lang-switcher');
+              this.setMenuOpen(!(sw && sw.classList.contains('is-open')));
+            });
+          }
           document.querySelectorAll('#lang-switcher [data-lang-pick]').forEach((btn) => {
             btn.addEventListener('click', () => {
               SoundFX.click();
               this.setLang(btn.dataset.langPick, true);
             });
+          });
+          document.addEventListener('click', (e) => {
+            const sw = document.getElementById('lang-switcher');
+            if (sw && !sw.contains(e.target)) this.setMenuOpen(false);
+          });
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') this.setMenuOpen(false);
           });
           this.applyStatic();
         }
