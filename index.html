@@ -642,23 +642,25 @@
       box-shadow: 0 0 18px -4px rgba(var(--t-accent-rgb), 0.7);
     }
 
-    /* Universe Sub-Navigation Tabs */
+    /* Universe Sub-Navigation Tabs (Prominent Sub-Bar inside Echoes Universe) */
     .universe-subtab {
       color: #cbd5e1;
-      border: 1px solid transparent;
-      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.05);
       cursor: pointer;
-      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.15s ease;
     }
     .universe-subtab:hover {
       color: #ffffff;
-      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.11);
+      transform: translateY(-1px);
     }
     .universe-subtab.is-active {
       color: #ffffff;
-      background: rgba(var(--t-accent-rgb), 0.24);
-      border-color: rgba(var(--t-accent-rgb), 0.78);
-      box-shadow: 0 0 14px rgba(var(--t-accent-rgb), 0.35), inset 0 -2px 0 var(--t-red);
+      background: rgba(var(--t-accent-rgb), 0.28);
+      border-color: rgba(var(--t-accent-rgb), 0.85);
+      box-shadow: 0 0 18px rgba(var(--t-accent-rgb), 0.42), inset 0 -2px 0 var(--t-red);
     }
 
     /* Custom subtle scrollbar */
@@ -709,19 +711,16 @@
           </a>
         </div>
 
-        <!-- Desktop Navigation (8 Clear Individual Tabs for TV & Desktop) -->
-        <nav aria-label="Main navigation" class="hidden xl:flex items-center gap-0.5 font-mono-hud text-[11px] xl:text-xs whitespace-nowrap">
-          <a href="#home" data-nav-section="home" data-i18n="nav_home" aria-current="location" class="nav-section-link is-active px-1.5 2xl:px-2 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">HOME</a>
-          <a href="#skynet-universe" data-nav-section="skynet-universe" class="nav-section-link nav-featured inline-flex items-center gap-1.5 px-2.5 2xl:px-3 py-1.5 rounded-md border text-xs 2xl:text-sm font-black text-white transition whitespace-nowrap">
+        <!-- Desktop Navigation (5 Clean Main Tabs — Music, Lore & Extra live inside Echoes Universe) -->
+        <nav aria-label="Main navigation" class="hidden xl:flex items-center gap-1 font-mono-hud text-xs whitespace-nowrap">
+          <a href="#home" data-nav-section="home" data-i18n="nav_home" aria-current="location" class="nav-section-link is-active px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">HOME</a>
+          <a href="#skynet-universe" data-nav-section="skynet-universe" class="nav-section-link nav-featured inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md border text-xs 2xl:text-sm font-black text-white transition whitespace-nowrap">
             <span class="inline-block h-2 w-2 rounded-full bg-[var(--t-red)] animate-pulse shrink-0"></span>
             <span data-i18n="nav_season1">ECHOES UNIVERSE</span>
           </a>
-          <a href="#terminator-movies" data-nav-section="terminator-movies" data-i18n="nav_movies" class="nav-section-link px-1.5 2xl:px-2 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">TERMINATOR MOVIES</a>
-          <a href="#music-clips" data-nav-section="music-clips" data-i18n="nav_music" class="nav-section-link px-1.5 2xl:px-2 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">MUSIC</a>
-          <a href="#quiz" data-nav-section="quiz" data-i18n="nav_quiz" class="nav-section-link px-1.5 2xl:px-2 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">QUIZ</a>
-          <a href="#lore-explained" data-nav-section="lore-explained" data-i18n="nav_lore" class="nav-section-link px-1.5 2xl:px-2 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">LORE</a>
-          <a href="#extra" data-nav-section="extra" data-i18n="nav_extra" class="nav-section-link px-1.5 2xl:px-2 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">EXTRA</a>
-          <a href="#about-creator" data-nav-section="about-creator" data-i18n="nav_about" class="nav-section-link px-1.5 2xl:px-2 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">WHO I AM</a>
+          <a href="#terminator-movies" data-nav-section="terminator-movies" data-i18n="nav_movies" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">TERMINATOR MOVIES</a>
+          <a href="#quiz" data-nav-section="quiz" data-i18n="nav_quiz" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">QUIZ</a>
+          <a href="#about-creator" data-nav-section="about-creator" data-i18n="nav_about" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">WHO I AM</a>
         </nav>
 
         <!-- Top-Right Utility Controls: YouTube + Language (EN/PT/ES) + MOTION + MUSIC + Color Themes (Rainbow-only on Mobile) -->
@@ -749,7 +748,7 @@
 
           <button id="btn-reel-toggle" type="button" class="hud-btn-steel font-mono-hud hidden sm:flex h-8 items-center gap-1.5 rounded px-2 text-xs whitespace-nowrap shrink-0" title="Turn background animation on or off">
             <span id="nav-reel-dot" class="rec-dot inline-block h-2 w-2 rounded-full bg-[var(--t-red)]"></span>
-            <span id="label-reel" class="hidden md:inline xl:hidden 2xl:inline">MOTION: ON</span>
+            <span id="label-reel" class="hidden md:inline">MOTION: ON</span>
           </button>
 
           <!-- Music ON/OFF + Volume Down (-) / Up (+) Controls -->
@@ -763,7 +762,7 @@
                 <path d="M11 5L6 9H2v6h4l5 4V5z" />
                 <path d="M23 9l-6 6M17 9l6 6" stroke-linecap="round" />
               </svg>
-              <span id="label-sound" class="hidden md:inline xl:hidden 2xl:inline">MUSIC: ON</span>
+              <span id="label-sound" class="hidden md:inline">MUSIC: ON</span>
             </button>
             <button id="btn-vol-down" type="button" class="flex h-full items-center justify-center border-l border-white/15 px-1.5 sm:px-2 text-sm font-black leading-none text-slate-200 hover:bg-white/10 hover:text-white transition shrink-0" title="Decrease music volume" aria-label="Decrease music volume">−</button>
             <span id="label-vol-pct" class="inline-flex items-center justify-center px-1.5 text-[10px] font-bold text-[var(--t-accent-soft)] tabular-nums select-none">30%</span>
@@ -781,7 +780,7 @@
         </div>
       </div>
 
-      <!-- Compact Tablet / Mobile Navigation Strip (8 Clear Sections) -->
+      <!-- Compact Tablet / Mobile Navigation Strip (5 Clean Main Tabs) -->
       <nav id="mobile-nav-strip" aria-label="Mobile navigation" class="flex xl:hidden items-center gap-1.5 overflow-x-auto whitespace-nowrap border-t border-white/5 px-4 py-2 font-mono-hud text-xs">
         <a href="#home" data-nav-section="home" data-i18n="nav_home" aria-current="location" class="nav-section-link is-active px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">HOME</a>
         <a href="#skynet-universe" data-nav-section="skynet-universe" class="nav-section-link nav-featured inline-flex items-center gap-1.5 px-4 py-1.5 rounded-md border text-xs sm:text-sm font-black text-white transition">
@@ -789,10 +788,7 @@
           <span data-i18n="nav_season1">ECHOES UNIVERSE</span>
         </a>
         <a href="#terminator-movies" data-nav-section="terminator-movies" data-i18n="nav_movies" class="nav-section-link px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">TERMINATOR MOVIES</a>
-        <a href="#music-clips" data-nav-section="music-clips" data-i18n="nav_music" class="nav-section-link px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">MUSIC</a>
         <a href="#quiz" data-nav-section="quiz" data-i18n="nav_quiz" class="nav-section-link px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">QUIZ</a>
-        <a href="#lore-explained" data-nav-section="lore-explained" data-i18n="nav_lore" class="nav-section-link px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">LORE</a>
-        <a href="#extra" data-nav-section="extra" data-i18n="nav_extra" class="nav-section-link px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">EXTRA</a>
         <a href="#about-creator" data-nav-section="about-creator" data-i18n="nav_about" class="nav-section-link px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">WHO I AM</a>
       </nav>
     </header>
@@ -1142,20 +1138,33 @@
           </a>
         </div>
 
-        <!-- Universe Sub-Navigation Bar: Season 1 > Season 2 (Coming Soon) -->
-        <div id="universe-subtabs" role="tablist" aria-label="Echoes of Skynet Universe sections" class="flex flex-wrap items-center gap-2 rounded-lg border border-white/15 bg-[#070a10]/90 p-1.5 font-mono-hud text-xs">
-          <button type="button" role="tab" aria-selected="true" data-universe-tab="season1" class="universe-subtab is-active flex items-center gap-2 rounded px-3.5 py-2 font-black uppercase tracking-wider">
-            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+        <!-- Prominent Universe Sub-Navigation Bar: Season 1 | Season 2 | Music | Lore Explained | Extra (BTS) -->
+        <div id="universe-subtabs" role="tablist" aria-label="Echoes of Skynet Universe sections" class="flex flex-wrap items-center gap-2 sm:gap-2.5 rounded-xl border border-white/20 bg-[#070a10]/95 p-2 sm:p-2.5 font-mono-hud text-xs sm:text-sm shadow-lg">
+          <button type="button" role="tab" aria-selected="true" data-universe-tab="season1" class="universe-subtab is-active flex items-center gap-2 rounded-lg px-4 sm:px-5 py-2.5 sm:py-3 font-black uppercase tracking-wider">
+            <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
             <span data-i18n="univ_tab_s1">SEASON 1</span>
+            <span class="rounded border border-emerald-400/50 bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-black text-emerald-200">11</span>
           </button>
-          <span aria-hidden="true" class="hidden sm:inline text-slate-500 font-bold select-none">›</span>
-          <button type="button" role="tab" aria-selected="false" data-universe-tab="season2" class="universe-subtab flex items-center gap-2 rounded px-3.5 py-2 font-black uppercase tracking-wider">
+          <button type="button" role="tab" aria-selected="false" data-universe-tab="season2" class="universe-subtab flex items-center gap-2 rounded-lg px-4 sm:px-5 py-2.5 sm:py-3 font-black uppercase tracking-wider">
             <span data-i18n="univ_tab_s2">SEASON 2</span>
             <span class="rounded border border-white/20 bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-slate-300" data-i18n="univ_coming_soon">COMING SOON</span>
           </button>
+          <span aria-hidden="true" class="hidden md:inline text-white/20 font-bold select-none px-0.5">|</span>
+          <button type="button" role="tab" aria-selected="false" data-universe-tab="music" class="universe-subtab flex items-center gap-2 rounded-lg px-4 sm:px-5 py-2.5 sm:py-3 font-black uppercase tracking-wider">
+            <span aria-hidden="true">🎵</span>
+            <span data-i18n="nav_music">MUSIC</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-universe-tab="lore" class="universe-subtab flex items-center gap-2 rounded-lg px-4 sm:px-5 py-2.5 sm:py-3 font-black uppercase tracking-wider">
+            <span aria-hidden="true">📖</span>
+            <span data-i18n="lore_title">LORE EXPLAINED</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-universe-tab="extra" class="universe-subtab flex items-center gap-2 rounded-lg px-4 sm:px-5 py-2.5 sm:py-3 font-black uppercase tracking-wider">
+            <span aria-hidden="true">🎬</span>
+            <span data-i18n="extra_title">EXTRA — BEHIND THE SCENES</span>
+          </button>
         </div>
 
-        <!-- SUB-PANEL 1: SEASON 1 -->
+        <!-- SUB-PANEL 1: SEASON 1 (PRIMARY FOCUS) -->
         <div id="universe-panel-season1" class="space-y-5">
           <!-- Compact Overall Season Progress Bar + Release Cadence -->
           <div class="hud-frame rounded-lg p-4 sm:p-5 bg-[#080b11]/95 space-y-3">
@@ -1179,11 +1188,11 @@
             </div>
           </div>
 
-          <!-- Film 0 + Chapters 1–10 + Spin-Off Dynamic List -->
+          <!-- Trailer + Chapters 1–10 Dynamic List -->
           <div id="season1-episodes-list" class="space-y-3"></div>
         </div>
 
-        <!-- SUB-PANEL 3: SEASON 2 (COMING SOON) -->
+        <!-- SUB-PANEL 2: SEASON 2 (COMING SOON) -->
         <div id="universe-panel-season2" class="hidden">
           <div class="hud-frame rounded-lg p-6 sm:p-10 bg-[#080b11]/95 text-center space-y-4 border-[rgba(var(--t-accent-rgb),0.45)]">
             <span class="inline-flex items-center gap-2 rounded-full border border-amber-400/60 bg-amber-500/15 px-3.5 py-1 font-mono-hud text-xs font-black uppercase tracking-wider text-amber-200">
@@ -1202,57 +1211,86 @@
             </div>
           </div>
         </div>
-      </section>
 
-      <!-- SECTION 1.9: MUSIC CLIPS — OFFICIAL SOUNDTRACK & MUSIC VIDEOS -->
-      <section id="music-clips" data-tab-panel="music-clips" class="hidden scroll-mt-20 space-y-5">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <div class="space-y-1.5">
+        <!-- SUB-PANEL 3: MUSIC CLIPS (MOVED INSIDE ECHOES UNIVERSE) -->
+        <div id="universe-panel-music" class="hidden space-y-5">
+          <div class="hud-frame rounded-lg p-4 sm:p-5 bg-[#080b11]/95 flex flex-wrap items-center justify-between gap-3 font-mono-hud text-xs">
             <div class="flex flex-wrap items-center gap-2">
-              <p data-i18n="music_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// OFFICIAL SOUNDTRACK &amp; MUSIC VIDEOS • BY @ECHOES_OF_SKYNET</p>
-              <a href="https://www.youtube.com/@Echoes_of_Skynet" target="_blank" rel="noopener noreferrer" class="font-mono-hud inline-flex items-center gap-1.5 rounded border border-[#ff0033]/60 bg-[#ff0033]/15 px-2.5 py-0.5 text-[11px] font-black uppercase text-white hover:bg-[#ff0033] transition">
-                <svg class="h-3.5 w-3.5 text-[#ff0033]" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-                <span data-i18n="yt_exclusive_badge">EXCLUSIVE ON YOUTUBE ONLY</span>
-              </a>
+              <span class="inline-flex items-center gap-1.5 rounded-md border border-[rgba(var(--t-accent-rgb),0.5)] bg-[rgba(var(--t-accent-rgb),0.15)] px-2.5 py-1 font-bold uppercase text-[var(--t-accent-light)]">
+                <span>🎵</span>
+                <span data-i18n="music_badge">OFFICIAL MUSIC VIDEOS</span>
+              </span>
+              <span id="music-summary-text" class="text-slate-200 font-bold uppercase">1 MUSIC CLIP • ECHOES OF SKYNET OST</span>
             </div>
-            <h2 data-i18n="music_title" class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">MUSIC CLIPS</h2>
-            <p data-i18n="music_subtitle" class="text-sm text-slate-300 max-w-3xl">Original cinematic music videos &amp; dark sci-fi soundtrack tracks from the Echoes of Skynet universe — watch right here or on YouTube.</p>
+            <span id="music-count-badge" class="rounded border border-amber-400/50 bg-amber-500/15 px-2.5 py-1 text-amber-200 font-black uppercase">1 TRACK • MORE COMING</span>
           </div>
 
-          <a href="https://www.youtube.com/@Echoes_of_Skynet" target="_blank" rel="noopener noreferrer" class="hud-btn-primary font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs font-bold uppercase tracking-wider">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-            <span data-i18n="music_yt_cta">SUBSCRIBE FOR NEW CLIPS ↗</span>
-          </a>
-        </div>
-
-        <!-- Compact Music Clips Status Bar -->
-        <div class="hud-frame rounded-lg p-4 sm:p-5 bg-[#080b11]/95 flex flex-wrap items-center justify-between gap-3 font-mono-hud text-xs">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="inline-flex items-center gap-1.5 rounded-md border border-[rgba(var(--t-accent-rgb),0.5)] bg-[rgba(var(--t-accent-rgb),0.15)] px-2.5 py-1 font-bold uppercase text-[var(--t-accent-light)]">
-              <span>🎵</span>
-              <span data-i18n="music_badge">OFFICIAL MUSIC VIDEOS</span>
-            </span>
-            <span id="music-summary-text" class="text-slate-200 font-bold uppercase">1 MUSIC CLIP • ECHOES OF SKYNET OST</span>
-          </div>
-          <span id="music-count-badge" class="rounded border border-amber-400/50 bg-amber-500/15 px-2.5 py-1 text-amber-200 font-black uppercase">1 TRACK • MORE COMING</span>
-        </div>
-
-        <!-- Inline Cinematic 16:9 Music Clip Player Stage (Opens Automatically When Playing a Linked Clip) -->
-        <div id="music-player-stage" class="hidden hud-frame rounded-lg overflow-hidden bg-black border-[rgba(var(--t-accent-rgb),0.6)]">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#080b11]/95 px-4 py-2.5 font-mono-hud text-xs">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="inline-block h-2 w-2 rounded-full bg-[var(--t-red)] animate-pulse shrink-0"></span>
-              <span id="music-player-title" class="truncate font-black uppercase text-white">NOW PLAYING</span>
+          <div id="music-player-stage" class="hidden hud-frame rounded-lg overflow-hidden bg-black border-[rgba(var(--t-accent-rgb),0.6)]">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#080b11]/95 px-4 py-2.5 font-mono-hud text-xs">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="inline-block h-2 w-2 rounded-full bg-[var(--t-red)] animate-pulse shrink-0"></span>
+                <span id="music-player-title" class="truncate font-black uppercase text-white">NOW PLAYING</span>
+              </div>
+              <button id="btn-music-close-player" type="button" data-i18n="music_close_player" class="rounded border border-white/20 bg-white/10 px-2.5 py-1 text-[11px] font-bold uppercase text-slate-200 hover:border-[var(--t-red)] hover:text-white transition">
+                ✕ CLOSE PLAYER
+              </button>
             </div>
-            <button id="btn-music-close-player" type="button" data-i18n="music_close_player" class="rounded border border-white/20 bg-white/10 px-2.5 py-1 text-[11px] font-bold uppercase text-slate-200 hover:border-[var(--t-red)] hover:text-white transition">
-              ✕ CLOSE PLAYER
-            </button>
+            <div id="music-player-frame" class="aspect-video w-full bg-black"></div>
           </div>
-          <div id="music-player-frame" class="aspect-video w-full bg-black"></div>
+
+          <div id="music-clips-list" class="space-y-4"></div>
         </div>
 
-        <!-- Dynamic Music Clips Showcase List -->
-        <div id="music-clips-list" class="space-y-4"></div>
+        <!-- SUB-PANEL 4: LORE EXPLAINED (MOVED INSIDE ECHOES UNIVERSE) -->
+        <div id="universe-panel-lore" class="hidden space-y-5">
+          <div class="hud-frame rounded-lg p-4 sm:p-5 bg-[#080b11]/95 flex flex-wrap items-center justify-between gap-3 font-mono-hud text-xs">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-md border border-emerald-400/50 bg-emerald-500/15 px-2.5 py-1 font-bold uppercase text-emerald-100">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                <span data-i18n="lore_tab_all">ALL IN SEQUENCE</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-md border border-amber-400/50 bg-amber-500/15 px-2.5 py-1 font-bold uppercase text-amber-100">
+                <span>🎬</span>
+                <span data-i18n="lore_spoilers_badge">⚠ SPOILERS • SKYNET POV SERIES</span>
+              </span>
+              <span id="lore-sequence-summary" class="text-slate-200 font-bold uppercase">8 EPISODES IN SEQUENCE • 12–20 MIN EACH</span>
+            </div>
+            <span id="lore-live-count-badge" class="rounded border border-[rgba(var(--t-accent-rgb),0.5)] bg-[rgba(var(--t-accent-rgb),0.15)] px-2.5 py-1 text-[var(--t-accent-light)] font-black uppercase">0 LIVE • 8 COMING SOON</span>
+          </div>
+
+          <div id="lore-videos-list" class="space-y-4"></div>
+        </div>
+
+        <!-- SUB-PANEL 5: EXTRA — BEHIND THE SCENES (MOVED INSIDE ECHOES UNIVERSE) -->
+        <div id="universe-panel-extra" class="hidden space-y-5">
+          <div id="behind-the-scenes" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono-hud text-xs">
+              <div class="hud-frame rounded-lg p-4 bg-[#080b11]/95 flex items-center gap-3">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[rgba(var(--t-accent-rgb),0.45)] bg-[rgba(var(--t-accent-rgb),0.14)] text-base">✍</span>
+                <div>
+                  <div data-i18n="bts_pill_1_title" class="font-bold text-white uppercase">SCRIPT &amp; DIRECTION</div>
+                  <div data-i18n="bts_pill_1_sub" class="text-[11px] text-slate-400">Original lore &amp; storyboards</div>
+                </div>
+              </div>
+              <div class="hud-frame rounded-lg p-4 bg-[#080b11]/95 flex items-center gap-3">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-sky-400/45 bg-sky-500/14 text-base">🎬</span>
+                <div>
+                  <div data-i18n="bts_pill_2_title" class="font-bold text-white uppercase">GENERATION &amp; VFX</div>
+                  <div data-i18n="bts_pill_2_sub" class="text-[11px] text-slate-400">Scene design &amp; visual craft</div>
+                </div>
+              </div>
+              <div class="hud-frame rounded-lg p-4 bg-[#080b11]/95 flex items-center gap-3">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-emerald-400/45 bg-emerald-500/14 text-base">🎛</span>
+                <div>
+                  <div data-i18n="bts_pill_3_title" class="font-bold text-white uppercase">EDITING &amp; SOUND</div>
+                  <div data-i18n="bts_pill_3_sub" class="text-[11px] text-slate-400">Cutting, color &amp; audio mix</div>
+                </div>
+              </div>
+            </div>
+
+            <div id="bts-episodes-list" class="space-y-3"></div>
+          </div>
+        </div>
       </section>
 
       <!-- SECTION 2: INTERACTIVE T-800 QUIZ WEB APP -->
@@ -1541,98 +1579,6 @@
         </div>
 
         <div id="terminator-movies-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"></div>
-      </section>
-
-      <!-- SECTION 5: LORE EXPLAINED (UNIVERSE-STYLE SEQUENTIAL EPISODE LIST) -->
-      <section id="lore-explained" data-tab-panel="lore-explained" class="hidden scroll-mt-20 space-y-5">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <div class="space-y-1.5">
-            <div class="flex flex-wrap items-center gap-2">
-              <p data-i18n="lore_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// OUR VIDEOS ABOUT THE OFFICIAL FILMS • SKYNET POV</p>
-              <a href="https://www.youtube.com/@Echoes_of_Skynet" target="_blank" rel="noopener noreferrer" class="font-mono-hud inline-flex items-center gap-1.5 rounded border border-[#ff0033]/60 bg-[#ff0033]/15 px-2.5 py-0.5 text-[11px] font-black uppercase text-white hover:bg-[#ff0033] transition">
-                <svg class="h-3.5 w-3.5 text-[#ff0033]" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-                <span data-i18n="yt_exclusive_badge">EXCLUSIVE ON YOUTUBE ONLY</span>
-              </a>
-            </div>
-            <h2 data-i18n="lore_title" class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">LORE EXPLAINED</h2>
-            <p data-i18n="lore_subtitle" class="text-sm text-slate-300 max-w-3xl">Every official Terminator film &amp; series explained in sequence from Skynet’s point of view — easy to identify and watch on YouTube.</p>
-          </div>
-
-          <a href="https://www.youtube.com/@Echoes_of_Skynet" target="_blank" rel="noopener noreferrer" class="hud-btn-primary font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs font-bold uppercase tracking-wider">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-            <span data-i18n="s1_yt_cta">SUBSCRIBE FOR NEW EPISODES ↗</span>
-          </a>
-        </div>
-
-        <!-- Compact Lore Sequence Status Bar -->
-        <div class="hud-frame rounded-lg p-4 sm:p-5 bg-[#080b11]/95 flex flex-wrap items-center justify-between gap-3 font-mono-hud text-xs">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="inline-flex items-center gap-1.5 rounded-md border border-emerald-400/50 bg-emerald-500/15 px-2.5 py-1 font-bold uppercase text-emerald-100">
-              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-              <span data-i18n="lore_tab_all">ALL IN SEQUENCE</span>
-            </span>
-            <span class="inline-flex items-center gap-1.5 rounded-md border border-amber-400/50 bg-amber-500/15 px-2.5 py-1 font-bold uppercase text-amber-100">
-              <span>🎬</span>
-              <span data-i18n="lore_spoilers_badge">⚠ SPOILERS • SKYNET POV SERIES</span>
-            </span>
-            <span id="lore-sequence-summary" class="text-slate-200 font-bold uppercase">8 EPISODES IN SEQUENCE • 12–20 MIN EACH</span>
-          </div>
-          <span id="lore-live-count-badge" class="rounded border border-[rgba(var(--t-accent-rgb),0.5)] bg-[rgba(var(--t-accent-rgb),0.15)] px-2.5 py-1 text-[var(--t-accent-light)] font-black uppercase">0 LIVE • 8 COMING SOON</span>
-        </div>
-
-        <!-- Sequential Official Film Poster + Echoes of Skynet Lore Videos List -->
-        <div id="lore-videos-list" class="space-y-4"></div>
-      </section>
-
-      <!-- SECTION 5.5: EXTRA — BEHIND THE SCENES & BONUS CONTENT -->
-      <section id="extra" data-tab-panel="extra" class="hidden scroll-mt-20 space-y-5">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <div class="space-y-1.5">
-            <div class="flex flex-wrap items-center gap-2">
-              <p data-i18n="extra_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// BONUS CONTENT • BEHIND THE SCENES &amp; PRODUCTION</p>
-              <a href="https://www.youtube.com/@Echoes_of_Skynet" target="_blank" rel="noopener noreferrer" class="font-mono-hud inline-flex items-center gap-1.5 rounded border border-[#ff0033]/60 bg-[#ff0033]/15 px-2.5 py-0.5 text-[11px] font-black uppercase text-white hover:bg-[#ff0033] transition">
-                <svg class="h-3.5 w-3.5 text-[#ff0033]" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-                <span data-i18n="yt_exclusive_badge">EXCLUSIVE ON YOUTUBE ONLY</span>
-              </a>
-            </div>
-            <h2 data-i18n="extra_title" class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">EXTRA — BEHIND THE SCENES</h2>
-            <p data-i18n="extra_subtitle" class="text-sm text-slate-300 max-w-3xl">Making-of episodes, visual craft, and bonus videos showing how Echoes of Skynet is created — released every 2 chapters on YouTube.</p>
-          </div>
-
-          <a href="https://www.youtube.com/@Echoes_of_Skynet" target="_blank" rel="noopener noreferrer" class="hud-btn-primary font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs font-bold uppercase tracking-wider">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-            <span data-i18n="bts_yt_cta">WATCH MAKING-OF ON YOUTUBE ↗</span>
-          </a>
-        </div>
-
-        <div id="behind-the-scenes" class="space-y-5">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono-hud text-xs">
-            <div class="hud-frame rounded-lg p-4 bg-[#080b11]/95 flex items-center gap-3">
-              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[rgba(var(--t-accent-rgb),0.45)] bg-[rgba(var(--t-accent-rgb),0.14)] text-base">✍</span>
-              <div>
-                <div data-i18n="bts_pill_1_title" class="font-bold text-white uppercase">SCRIPT &amp; DIRECTION</div>
-                <div data-i18n="bts_pill_1_sub" class="text-[11px] text-slate-400">Original lore &amp; storyboards</div>
-              </div>
-            </div>
-            <div class="hud-frame rounded-lg p-4 bg-[#080b11]/95 flex items-center gap-3">
-              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-sky-400/45 bg-sky-500/14 text-base">🎬</span>
-              <div>
-                <div data-i18n="bts_pill_2_title" class="font-bold text-white uppercase">GENERATION &amp; VFX</div>
-                <div data-i18n="bts_pill_2_sub" class="text-[11px] text-slate-400">Scene design &amp; visual craft</div>
-              </div>
-            </div>
-            <div class="hud-frame rounded-lg p-4 bg-[#080b11]/95 flex items-center gap-3">
-              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-emerald-400/45 bg-emerald-500/14 text-base">🎛</span>
-              <div>
-                <div data-i18n="bts_pill_3_title" class="font-bold text-white uppercase">EDITING &amp; SOUND</div>
-                <div data-i18n="bts_pill_3_sub" class="text-[11px] text-slate-400">Cutting, color &amp; audio mix</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Behind the Scenes Episode Sequence (Every 2 Season 1 Chapters) -->
-          <div id="bts-episodes-list" class="space-y-3"></div>
-        </div>
       </section>
 
       <!-- SECTION 6: WHO I AM + TV-TO-PHONE QR CODES & SUPPORT -->
@@ -6947,7 +6893,11 @@
         activeSubTab: 'season1',
 
         setSubTab(tabId, announce = false) {
-          const valid = ['season1', 'season2'].includes(tabId) ? tabId : 'season1';
+          const allTabs = ['season1', 'season2', 'music', 'lore', 'extra'];
+          const valid = allTabs.includes(tabId) ? tabId : 'season1';
+          if (this.activeSubTab === 'music' && valid !== 'music' && typeof MusicClipsEngine !== 'undefined') {
+            MusicClipsEngine.closePlayer();
+          }
           this.activeSubTab = valid;
           if (announce) SoundFX.click();
 
@@ -6957,7 +6907,7 @@
             btn.setAttribute('aria-selected', on ? 'true' : 'false');
           });
 
-          ['season1', 'season2'].forEach((id) => {
+          allTabs.forEach((id) => {
             const panel = $(`universe-panel-${id}`);
             if (panel) panel.classList.toggle('hidden', id !== valid);
           });
@@ -7357,11 +7307,8 @@
         sectionIds: [
           'home',
           'skynet-universe',
-          'music-clips',
-          'quiz',
           'terminator-movies',
-          'lore-explained',
-          'extra',
+          'quiz',
           'about-creator'
         ],
         subAnchorMap: {
@@ -7369,9 +7316,13 @@
           telemetry: 'home',
           'season-1': 'skynet-universe',
           videos: 'skynet-universe',
-          music: 'music-clips',
-          clips: 'music-clips',
-          'behind-the-scenes': 'extra',
+          'music-clips': 'skynet-universe',
+          music: 'skynet-universe',
+          clips: 'skynet-universe',
+          'lore-explained': 'skynet-universe',
+          lore: 'skynet-universe',
+          extra: 'skynet-universe',
+          'behind-the-scenes': 'skynet-universe',
           leaderboard: 'quiz'
         },
         currentId: 'home',
@@ -7427,7 +7378,7 @@
           if (tabChanged && typeof VoiceReaderEngine !== 'undefined') {
             VoiceReaderEngine.stop();
           }
-          if (tabChanged && tabId !== 'music-clips' && typeof MusicClipsEngine !== 'undefined') {
+          if (tabChanged && tabId !== 'skynet-universe' && typeof MusicClipsEngine !== 'undefined') {
             MusicClipsEngine.closePlayer();
           }
 
@@ -7445,7 +7396,15 @@
           this.setActive(tabId, true);
 
           if (tabId === 'skynet-universe' && typeof SeasonOneEngine !== 'undefined') {
-            if (subId === 'season-1') SeasonOneEngine.setSubTab('season1', false);
+            if (subId === 'music-clips' || subId === 'music' || subId === 'clips') {
+              SeasonOneEngine.setSubTab('music', false);
+            } else if (subId === 'lore-explained' || subId === 'lore') {
+              SeasonOneEngine.setSubTab('lore', false);
+            } else if (subId === 'extra' || subId === 'behind-the-scenes') {
+              SeasonOneEngine.setSubTab('extra', false);
+            } else if (subId === 'season-1') {
+              SeasonOneEngine.setSubTab('season1', false);
+            }
           }
 
           if (subId && $(subId)) {
