@@ -677,6 +677,85 @@
     ::-webkit-scrollbar-track { background: #07090d; }
     ::-webkit-scrollbar-thumb { background: #262e3d; border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: var(--t-red); }
+
+    /* Mobile-only episode card action controls (phone <= 767px) */
+    .ep-desktop-cover-link {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: block;
+    }
+    .mobile-ep-action-row,
+    .mobile-yt-sq-btn,
+    .mobile-soon-badge {
+      display: none;
+    }
+    @media (max-width: 767px) {
+      .ep-desktop-cover-link,
+      .ep-desktop-cta {
+        display: none !important;
+        pointer-events: none !important;
+      }
+      .mobile-ep-action-row {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        width: 100%;
+        padding-top: 2px;
+      }
+      .mobile-yt-sq-btn {
+        position: relative;
+        z-index: 6;
+        margin-left: auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        border-radius: 10px;
+        background: linear-gradient(145deg, #ff1a40 0%, #dc0028 100%);
+        border: 1.5px solid rgba(255, 135, 155, 0.72);
+        color: #ffffff;
+        box-shadow: 0 4px 14px rgba(255, 0, 51, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+        flex-shrink: 0;
+        text-decoration: none;
+        transition: transform 0.14s ease, box-shadow 0.14s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .mobile-yt-sq-btn:active {
+        transform: scale(0.93);
+        box-shadow: 0 2px 8px rgba(255, 0, 51, 0.58);
+      }
+      .mobile-yt-sq-btn svg {
+        width: 22px;
+        height: 22px;
+        display: block;
+      }
+      .mobile-soon-badge {
+        position: relative;
+        z-index: 6;
+        margin-left: auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 36px;
+        padding: 6px 10px;
+        border-radius: 9px;
+        border: 1px solid rgba(251, 191, 36, 0.52);
+        background: rgba(120, 53, 15, 0.44);
+        color: #fde68a;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        flex-shrink: 0;
+        pointer-events: none;
+        user-select: none;
+      }
+    }
   </style>
 </head>
 <body class="scanlines selection:bg-[rgba(var(--t-accent-rgb),0.35)] selection:text-white">
@@ -4378,14 +4457,20 @@
 
         grid.innerHTML = list.map((v) => {
           const thumb = ARTWORK[v.cover] || ARTWORK.skynet;
-          const targetUrl = (v.youtubeUrl && v.youtubeUrl.trim()) ? v.youtubeUrl.trim() : channelUrl;
+          const hasLink = Boolean(v.youtubeUrl && v.youtubeUrl.trim());
+          const targetUrl = hasLink ? v.youtubeUrl.trim() : channelUrl;
           const isSoon = Boolean(v.comingSoon || v.category === 'Coming Soon');
           const descText = v.id === 'v_uprising_1'
             ? I18nEngine.t('vid_desc_uprising')
             : (v.id === 'v0' ? I18nEngine.t('vid_desc_trailer') : v.desc);
+          const ytSqPlaySvg = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.8 6.8v10.4L17.8 12 8.8 6.8z"/></svg>';
+          const mobileRightAction = (hasLink && !isSoon)
+            ? `<a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" class="mobile-yt-sq-btn" aria-label="${escapeHtml(I18nEngine.t('vid_watch_yt'))} — ${escapeHtml(v.title)}" title="${escapeHtml(I18nEngine.t('vid_watch_yt'))}">${ytSqPlaySvg}</a>`
+            : `<span class="mobile-soon-badge">${escapeHtml(I18nEngine.t('vid_coming_soon'))}</span>`;
 
           return `
-            <a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" class="video-yt-link hud-frame group rounded-lg overflow-hidden flex flex-col ${isSoon ? 'border-amber-400/55 hover:border-amber-400' : 'border-[rgba(var(--t-accent-rgb),0.55)] hover:border-[var(--t-red)]'} transition">
+            <div class="video-yt-link relative hud-frame group rounded-lg overflow-hidden flex flex-col ${isSoon ? 'border-amber-400/55 hover:border-amber-400' : 'border-[rgba(var(--t-accent-rgb),0.55)] hover:border-[var(--t-red)]'} transition">
+              <a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" class="ep-desktop-cover-link" aria-label="${escapeHtml(v.title)}"></a>
               <div class="relative aspect-video w-full overflow-hidden bg-black">
                 <img src="${thumb}" alt="${escapeHtml(v.title)}" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-500 group-hover:scale-105 group-hover:brightness-95" />
                 <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
@@ -4403,7 +4488,7 @@
                   ${escapeHtml(v.duration || 'YOUTUBE')}
                 </span>
 
-                <div class="absolute inset-0 flex items-center justify-center">
+                <div class="ep-desktop-cta absolute inset-0 flex items-center justify-center">
                   <div class="flex h-14 w-14 items-center justify-center rounded-full border-2 ${isSoon ? 'border-amber-400 group-hover:bg-amber-400 group-hover:text-black' : 'border-[var(--t-red)] group-hover:bg-[var(--t-red)]'} bg-black/70 text-white shadow-xl transition duration-200 group-hover:scale-110">
                     <svg class="h-6 w-6 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor">
                       <polygon points="8 5 19 12 8 19 8 5" />
@@ -4421,20 +4506,21 @@
                 </div>
 
                 <div class="pt-1 flex flex-wrap items-center justify-between gap-2 font-mono-hud text-xs">
-                  <span class="inline-flex items-center gap-1.5 ${isSoon ? 'text-amber-300' : 'text-[var(--t-accent-light)]'} font-bold uppercase tracking-wider">
+                  <span class="ep-desktop-cta inline-flex items-center gap-1.5 ${isSoon ? 'text-amber-300' : 'text-[var(--t-accent-light)]'} font-bold uppercase tracking-wider">
                     <svg class="h-4 w-4 text-[#ff0033] shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
                     ${escapeHtml(isSoon ? I18nEngine.t('vid_notify_yt') : I18nEngine.t('vid_watch_yt'))}
                   </span>
                   <span class="rounded border border-[#ff0033]/45 bg-[#ff0033]/12 px-2 py-0.5 text-[10px] font-bold text-slate-200 uppercase">
                     ${escapeHtml(I18nEngine.t('yt_exclusive_badge'))}
                   </span>
+                  ${mobileRightAction}
                 </div>
               </div>
-            </a>
+            </div>
           `;
         }).join('');
 
-        grid.querySelectorAll('.video-yt-link').forEach((a) => {
+        grid.querySelectorAll('a.ep-desktop-cover-link, a.mobile-yt-sq-btn').forEach((a) => {
           a.addEventListener('click', () => SoundFX.click());
         });
       }
@@ -5758,7 +5844,14 @@
                 ? 'border-emerald-500/60 hover:border-emerald-400'
                 : 'border-white/15 hover:border-amber-400/60';
 
+              const ytSqPlaySvg = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.8 6.8v10.4L17.8 12 8.8 6.8z"/></svg>';
+              const mobileRightAction = hasLink
+                ? `<a href="${escapeHtml(vid.youtubeUrl.trim())}" target="_blank" rel="noopener noreferrer" class="mobile-yt-sq-btn" aria-label="${escapeHtml(I18nEngine.t('univ_lore_watch_btn'))} — ${escapeHtml(titleText)}" title="${escapeHtml(I18nEngine.t('univ_lore_watch_btn'))}">${ytSqPlaySvg}</a>`
+                : `<span class="mobile-soon-badge">${escapeHtml(I18nEngine.t('univ_coming_soon'))}</span>`;
+              const targetUrl = hasLink ? vid.youtubeUrl.trim() : ytChannelSubUrl;
+
               const videoInner = `
+                ${(hasLink || isScheduled) ? `<a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" class="ep-desktop-cover-link" aria-label="${escapeHtml(titleText)}"></a>` : ''}
                 <div class="relative w-full lg:w-64 xl:w-72 aspect-video shrink-0 overflow-hidden bg-black">
                   <img src="${escapeHtml(thumb)}" alt="${escapeHtml(titleText)}" loading="lazy" decoding="async" class="h-full w-full object-contain transition duration-300 group-hover:scale-105" />
                   <span class="font-mono-hud absolute top-2 right-2 rounded bg-black/85 border border-white/25 px-1.5 py-0.5 text-[10px] font-bold text-white shadow">${escapeHtml(vid.duration || '12–20 MIN')}</span>
@@ -5776,7 +5869,7 @@
                     <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escapeHtml(descText)}</p>
                   </div>
 
-                  <div class="pt-0.5">
+                  <div class="ep-desktop-cta pt-0.5">
                     ${hasLink
                       ? `<span class="hud-btn-primary font-mono-hud inline-flex items-center gap-1.5 rounded px-4 py-2 text-xs font-bold uppercase tracking-wider">${ytIconSvg}<span>${escapeHtml(I18nEngine.t('univ_lore_watch_btn'))}</span></span>`
                       : (isScheduled
@@ -5785,19 +5878,12 @@
                       )
                     }
                   </div>
+                  <div class="mobile-ep-action-row">${mobileRightAction}</div>
                 </div>
               `;
 
-              if (hasLink || isScheduled) {
-                const targetUrl = hasLink ? vid.youtubeUrl.trim() : ytChannelSubUrl;
-                return `
-                  <a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" class="season1-ep-row group rounded-lg overflow-hidden flex flex-col lg:flex-row lg:items-center bg-black/55 border ${cardBorder} transition">
-                    ${videoInner}
-                  </a>
-                `;
-              }
               return `
-                <div class="group rounded-lg overflow-hidden flex flex-col lg:flex-row lg:items-center bg-black/55 border ${cardBorder} transition">
+                <div class="${(hasLink || isScheduled) ? 'season1-ep-row ' : ''}relative group rounded-lg overflow-hidden flex flex-col lg:flex-row lg:items-center bg-black/55 border ${cardBorder} transition">
                   ${videoInner}
                 </div>
               `;
@@ -6355,8 +6441,13 @@
             const ytChannelSubUrl = ((config.links && config.links.youtube) || 'https://www.youtube.com/@Echoes_of_Skynet') + '?sub_confirmation=1';
             const targetUrl = hasLink ? ep.youtubeUrl.trim() : ytChannelSubUrl;
             const ytIconSvg = '<svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>';
+            const ytSqPlaySvg = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.8 6.8v10.4L17.8 12 8.8 6.8z"/></svg>';
+            const mobileRightAction = hasLink
+              ? `<a href="${escapeHtml(ep.youtubeUrl.trim())}" target="_blank" rel="noopener noreferrer" class="mobile-yt-sq-btn" aria-label="${escapeHtml(I18nEngine.t('s1_btn_watch'))} — ${escapeHtml(titleText)}" title="${escapeHtml(I18nEngine.t('s1_btn_watch'))}">${ytSqPlaySvg}</a>`
+              : `<span class="mobile-soon-badge">${escapeHtml(I18nEngine.t('univ_coming_soon'))}</span>`;
 
             const inner = `
+              <a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" class="ep-desktop-cover-link" aria-label="${escapeHtml(titleText)}"></a>
               <div class="relative w-full sm:w-64 md:w-80 aspect-video shrink-0 overflow-hidden bg-black">
                 <img src="${imgSrc}" alt="${escapeHtml(titleText)}" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
                 ${ep.duration ? `<span class="font-mono-hud absolute top-2 right-2 rounded bg-black/85 border border-white/25 px-1.5 py-0.5 text-[10px] font-bold text-white shadow">${escapeHtml(ep.duration)}</span>` : ''}
@@ -6374,16 +6465,21 @@
                   </h3>
                   <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escapeHtml(descText)}</p>
                   ${pct > 0 ? `
-                    <div class="flex items-center gap-2.5 pt-0.5 max-w-xs">
-                      <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
-                        <div class="h-full ${barClass}" style="width: ${pct}%;"></div>
+                    <div class="flex items-center gap-2.5 pt-0.5">
+                      <div class="flex items-center gap-2.5 flex-1 max-w-xs">
+                        <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
+                          <div class="h-full ${barClass}" style="width: ${pct}%;"></div>
+                        </div>
+                        <span class="font-mono-hud text-[11px] font-bold text-slate-300">${pct}%</span>
                       </div>
-                      <span class="font-mono-hud text-[11px] font-bold text-slate-300">${pct}%</span>
+                      ${mobileRightAction}
                     </div>
-                  ` : ''}
+                  ` : `
+                    <div class="mobile-ep-action-row">${mobileRightAction}</div>
+                  `}
                 </div>
 
-                <div class="shrink-0">
+                <div class="ep-desktop-cta shrink-0">
                   ${isLive && hasLink
                     ? `<span class="hud-btn-primary font-mono-hud inline-flex items-center gap-1.5 rounded px-4 py-2.5 text-xs font-bold uppercase tracking-wider">${ytIconSvg}<span>${escapeHtml(I18nEngine.t('s1_btn_watch'))}</span></span>`
                     : (hasLink
@@ -6396,13 +6492,13 @@
             `;
 
             return `
-              <a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" class="season1-ep-row hud-frame group rounded-lg overflow-hidden flex flex-col sm:flex-row bg-[#080b11]/95 border ${borderClass} transition">
+              <div class="season1-ep-row relative hud-frame group rounded-lg overflow-hidden flex flex-col sm:flex-row bg-[#080b11]/95 border ${borderClass} transition">
                 ${inner}
-              </a>
+              </div>
             `;
           }).join('');
 
-          listEl.querySelectorAll('a.season1-ep-row').forEach((a) => {
+          listEl.querySelectorAll('a.ep-desktop-cover-link, a.mobile-yt-sq-btn').forEach((a) => {
             a.addEventListener('click', () => SoundFX.click());
           });
         },
@@ -6585,8 +6681,13 @@
             const ytChannelSubUrl = ((config.links && config.links.youtube) || 'https://www.youtube.com/@Echoes_of_Skynet') + '?sub_confirmation=1';
             const targetUrl = hasLink ? ep.youtubeUrl.trim() : ytChannelSubUrl;
             const ytIconSvg = '<svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>';
+            const ytSqPlaySvg = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.8 6.8v10.4L17.8 12 8.8 6.8z"/></svg>';
+            const mobileRightAction = hasLink
+              ? `<a href="${escapeHtml(ep.youtubeUrl.trim())}" target="_blank" rel="noopener noreferrer" class="mobile-yt-sq-btn" aria-label="${escapeHtml(I18nEngine.t('s1_btn_watch'))} — ${escapeHtml(titleText)}" title="${escapeHtml(I18nEngine.t('s1_btn_watch'))}">${ytSqPlaySvg}</a>`
+              : `<span class="mobile-soon-badge">${escapeHtml(I18nEngine.t('univ_coming_soon'))}</span>`;
 
             const inner = `
+              <a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" class="ep-desktop-cover-link" aria-label="${escapeHtml(titleText)}"></a>
               <div class="relative w-full sm:w-64 md:w-80 aspect-video shrink-0 overflow-hidden bg-black">
                 <img src="${imgSrc}" alt="${escapeHtml(titleText)}" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
                 <span class="font-mono-hud absolute top-2 right-2 rounded bg-black/85 border border-white/25 px-2 py-0.5 text-[10px] font-bold text-slate-100 shadow">${escapeHtml(ep.covers)}</span>
@@ -6603,16 +6704,21 @@
                   </h3>
                   <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escapeHtml(descText)}</p>
                   ${pct > 0 && !isReady ? `
-                    <div class="flex items-center gap-2.5 pt-0.5 max-w-xs">
-                      <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
-                        <div class="h-full ${barClass}" style="width: ${pct}%;"></div>
+                    <div class="flex items-center gap-2.5 pt-0.5">
+                      <div class="flex items-center gap-2.5 flex-1 max-w-xs">
+                        <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
+                          <div class="h-full ${barClass}" style="width: ${pct}%;"></div>
+                        </div>
+                        <span class="font-mono-hud text-[11px] font-bold text-slate-300">${pct}%</span>
                       </div>
-                      <span class="font-mono-hud text-[11px] font-bold text-slate-300">${pct}%</span>
+                      ${mobileRightAction}
                     </div>
-                  ` : ''}
+                  ` : `
+                    <div class="mobile-ep-action-row">${mobileRightAction}</div>
+                  `}
                 </div>
 
-                <div class="shrink-0">
+                <div class="ep-desktop-cta shrink-0">
                   ${isReady && hasLink
                     ? `<span class="hud-btn-primary font-mono-hud inline-flex items-center gap-1.5 rounded px-4 py-2.5 text-xs font-bold uppercase tracking-wider">${ytIconSvg}<span>${escapeHtml(I18nEngine.t('s1_btn_watch'))}</span></span>`
                     : (hasLink
@@ -6625,13 +6731,13 @@
             `;
 
             return `
-              <a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" class="bts-ep-row hud-frame group rounded-lg overflow-hidden flex flex-col sm:flex-row bg-[#080b11]/95 border ${borderClass} transition">
+              <div class="bts-ep-row relative hud-frame group rounded-lg overflow-hidden flex flex-col sm:flex-row bg-[#080b11]/95 border ${borderClass} transition">
                 ${inner}
-              </a>
+              </div>
             `;
           }).join('');
 
-          listEl.querySelectorAll('a.bts-ep-row').forEach((a) => {
+          listEl.querySelectorAll('a.ep-desktop-cover-link, a.mobile-yt-sq-btn').forEach((a) => {
             a.addEventListener('click', () => SoundFX.click());
           });
         }
